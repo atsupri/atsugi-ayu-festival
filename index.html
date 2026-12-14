@@ -221,13 +221,23 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 .ga-consent-actions{display:flex;gap:8px;margin-top:14px}.ga-consent-actions button{flex:1}
 .app-intro-highlight{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:13px;padding:13px;font-size:14px;font-weight:800;line-height:1.7;white-space:pre-wrap}
 .app-about-editor textarea{width:100%;min-height:150px;border:1px solid var(--border);border-radius:10px;padding:10px;background:#fff;resize:vertical;line-height:1.7;outline:none}
+.app-about-preview-wrap{margin:10px 0 16px;padding:12px;border:1px solid #dbe3e7;border-radius:13px;background:#f8fafc}
+.app-about-preview-label{font-size:11px;font-weight:900;color:#64748b;margin-bottom:8px}
+.app-about-preview-modal{max-width:480px;margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 2px 8px #0f172a0a}
+.app-about-preview-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-weight:900;font-size:15px}
+.app-about-preview-close{color:#9ca3af;font-size:20px;font-weight:400}
+.app-about-preview-text{font-size:14px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.app-about-preview-highlight{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:13px;padding:13px;font-size:14px;font-weight:800;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.app-about-preview-subtext{font-size:12px;line-height:1.7;color:#6b7280;margin-top:10px}
+.app-about-preview-next{display:block;width:100%;margin-top:10px;padding:11px;border:0;border-radius:9px;background:var(--primary);color:#fff;font-weight:800;text-align:center}
+
 
 /* メニューの開閉を滑らかに */
 #drawer .drawer-panel, #drawer .drawer-inner {
   transition: transform .28s cubic-bezier(.22,.8,.25,1), opacity .22s ease;
 }
 
-/* v1.6.1 管理画面・マップ領域レイアウト改善 */
+/* v1.6.2 管理画面・マップ領域レイアウト改善 */
 .admin-dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
 .admin-dashboard-heading{font-size:13px;font-weight:900;color:#374151;margin:16px 0 4px}
 .admin-account-summary{padding:12px 13px;border:1px solid #dbeafe;border-radius:12px;background:#eff6ff;color:#1e40af;font-size:11px;line-height:1.6;margin:8px 0 14px}
@@ -336,7 +346,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
   </div>
   <div class="side-footer-links">
     <button class="quiet-admin-link" onclick="closeDrawer();openModal('modal-auth')">関係者用ログイン</button>
-    <div>鮎まつり案内 Web　<span id="app-version">v1.6.1</span></div>
+    <div>鮎まつり案内 Web　<span id="app-version">v1.6.2</span></div>
   </div>
  </div>
 </div>
@@ -642,12 +652,28 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
         <button class="auth-btn" style="margin-top:8px" onclick="saveSurveyUrl()">💾 アンケートURLを保存</button>
         <p id="admin-survey-status" style="font-size:11px;color:#6b7280;line-height:1.6;margin-top:8px"></p>
         <hr style="margin:16px 0;border:none;border-top:1px dashed var(--border)">
-        <p class="admin-migrate-note">最初に表示される「このWebサイトについて」と、メニューの説明文をここから変更できます。改行もそのまま表示されます。</p>
-        <label style="display:block;font-size:11px;font-weight:800;color:#4b5563;margin:8px 0 5px">Webサイトについての説明</label>
-        <textarea id="admin-app-about-text" placeholder="このWebサイトはこんなものです！
-できることや目的を簡単に説明してください。"></textarea>
-        <button class="auth-btn" style="margin-top:8px" onclick="saveAppAboutText()">💾 説明を保存</button>
-        <p id="admin-app-about-status" style="font-size:11px;color:#6b7280;line-height:1.6;margin-top:8px"></p>
+        <h4 style="margin-bottom:6px">ℹ️ このWebサイトについて</h4>
+        <p class="admin-migrate-note">文章を編集すると、下の表示例がすぐに更新されます。実際に表示される画面を見ながら調整できます。</p>
+        <label style="display:block;font-size:11px;font-weight:800;color:#4b5563;margin:8px 0 5px" for="admin-app-about-text">表示する文章</label>
+        <textarea id="admin-app-about-text" oninput="renderAppAboutEditorPreview()" placeholder="このWebサイトで確認できる情報や、利用方法を入力してください。"></textarea>
+        <div class="app-about-preview-wrap">
+          <div class="app-about-preview-label">メニューから開いたときの表示</div>
+          <div class="app-about-preview-modal">
+            <div class="app-about-preview-head"><span>ℹ️ Webサイトについて</span><span class="app-about-preview-close">×</span></div>
+            <div id="admin-app-about-preview" class="app-about-preview-text">このWebサイトでは、あつぎ鮎まつりの会場・イベント情報を確認できます。</div>
+          </div>
+        </div>
+        <div class="app-about-preview-wrap">
+          <div class="app-about-preview-label">初めて開いたときの表示</div>
+          <div class="app-about-preview-modal">
+            <div class="app-about-preview-head"><span>ℹ️ このWebサイトについて</span><span class="app-about-preview-close">×</span></div>
+            <div id="admin-app-about-intro-preview" class="app-about-preview-highlight">このWebサイトでは、あつぎ鮎まつりの会場・イベント情報を確認できます。</div>
+            <p class="app-about-preview-subtext">まずはこのWebサイトでできることをご確認ください。</p>
+            <div class="app-about-preview-next">次へ</div>
+          </div>
+        </div>
+        <button class="auth-btn" style="margin-top:8px" onclick="saveAppAboutText()">💾 この文章を保存</button>
+        <p id="admin-app-about-status" style="font-size:11px;color:#6b7280;line-height:1.6;margin-top:8px" aria-live="polite"></p>
         <hr style="margin:16px 0;border:none;border-top:1px dashed var(--border)">
         <label style="display:block;font-size:11px;font-weight:800;color:#4b5563;margin:8px 0 5px">Google アナリティクス同意画面の文面</label>
         <p class="admin-migrate-note">初回に表示する「アクセス解析について」の説明文を変更できます。「同意する」「同意しない」のボタンは固定で表示されます。</p>
@@ -1240,6 +1266,15 @@ function renderAppAbout(){
   const a=document.getElementById("app-about-text");if(a)a.textContent=text;
   const b=document.getElementById("initial-app-about-text");if(b)b.textContent=text;
   const c=document.getElementById("admin-app-about-text");if(c && document.activeElement!==c)c.value=text;
+  renderAppAboutEditorPreview();
+}
+function renderAppAboutEditorPreview(){
+  const input=document.getElementById("admin-app-about-text");
+  const text=webTerminology(input ? input.value : appAboutText || "このWebサイトでは、あつぎ鮎まつりの会場・イベント情報を確認できます。");
+  const preview=document.getElementById("admin-app-about-preview");
+  const introPreview=document.getElementById("admin-app-about-intro-preview");
+  if(preview)preview.textContent=text;
+  if(introPreview)introPreview.textContent=text;
 }
 function continueInitialIntro(){
   closeModal("modal-intro");
@@ -1269,15 +1304,26 @@ function saveNoticeText(){
     .then(()=>{renderNotice();const st=document.getElementById("admin-notice-status");if(st)st.textContent="保存しました。一般公開画面のお知らせにも反映されます。";})
     .catch(err=>{console.error(err);alert("保存に失敗しました。Firebase Rulesを確認してください。");});
 }
-function saveAppAboutText(){
+async function saveAppAboutText(){
   if(!currentUserIsAdmin){alert("管理者権限が必要です。");return;}
   const text=String(document.getElementById("admin-app-about-text")?.value||"").trim();
-  if(!text){alert("説明文を入力してください。");return;}
-  appAboutText=text;
+  if(!text){alert("文章を入力してください。");return;}
   if(!firebaseReady){alert("Firebaseに接続できません。");return;}
-  firebase.database().ref("broadcast/appAbout").set({text,updatedAt:firebase.database.ServerValue.TIMESTAMP,updatedBy:currentUser?.uid||""})
-    .then(()=>{renderAppAbout();const st=document.getElementById("admin-app-about-status");if(st)st.textContent="保存しました。一般公開画面にも反映されます。";})
-    .catch(err=>{console.error(err);alert("保存に失敗しました。Firebase Rulesを確認してください。");});
+  const button=document.querySelector("#admin-page-appinfo button[onclick=\"saveAppAboutText()\"]");
+  const status=document.getElementById("admin-app-about-status");
+  if(button){button.disabled=true;button.textContent="保存中…";}
+  if(status)status.textContent="";
+  try{
+    await firebase.database().ref("broadcast/appAbout").set({text,updatedAt:firebase.database.ServerValue.TIMESTAMP,updatedBy:currentUser?.uid||""});
+    appAboutText=text;
+    renderAppAbout();
+    if(status)status.textContent="保存しました。表示画面に反映されています。";
+  }catch(err){
+    console.error(err);
+    if(status)status.textContent="保存できませんでした。通信状態を確認して、もう一度お試しください。";
+  }finally{
+    if(button){button.disabled=false;button.textContent="💾 この文章を保存";}
+  }
 }
 function saveAnalyticsConsentText(){
   if(!currentUserIsAdmin){alert("管理者権限が必要です。");return;}
@@ -2519,7 +2565,7 @@ function openAdminPage(section){
   if(!page)return;
   page.classList.add("show");
   if(section==="notification")loadAdminDays();
-  if(section==="appinfo"){renderAppAbout();}
+  if(section==="appinfo"){renderAppAbout();renderAppAboutEditorPreview();}
   if(section==="schedule"){renderAdminScheduleDates();renderAdminScheduleList();}
   if(section==="places"){loadAdminPlaceFolders(true).finally(()=>{renderAdminPlaceFolderTree();renderAdminPlaceFolderSelect();renderAdminPlaceMoveFolderSelect();const sortEl=document.getElementById("admin-place-sort");if(sortEl)sortEl.value=adminPlaceSortMode;renderAdminPlaceList();});}
 }
