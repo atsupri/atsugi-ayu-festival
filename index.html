@@ -237,7 +237,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
   transition: transform .28s cubic-bezier(.22,.8,.25,1), opacity .22s ease;
 }
 
-/* v1.6.4 管理画面・マップ領域レイアウト改善 */
+/* v1.7.0 管理画面・マップ領域レイアウト改善 */
 .admin-dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
 .admin-dashboard-heading{font-size:13px;font-weight:900;color:#374151;margin:16px 0 4px}
 .admin-account-summary{padding:12px 13px;border:1px solid #dbeafe;border-radius:12px;background:#eff6ff;color:#1e40af;font-size:11px;line-height:1.6;margin:8px 0 14px}
@@ -267,7 +267,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 @media(min-width:900px){.admin-dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-subpage-inner{width:min(900px,100%)}}
 
 
-/* v1.6.4：線画アイコンと管理画面の操作性 */
+/* v1.7.0：線画アイコンと管理画面の操作性 */
 [data-lucide]{width:1.15em;height:1.15em;stroke-width:1.8;vertical-align:middle;flex:0 0 auto}
 .icon-btn [data-lucide]{width:21px;height:21px}
 .bottom button [data-lucide]{width:21px;height:21px}
@@ -293,7 +293,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 @media(max-width:640px){.admin-place-layout{gap:8px}.admin-place-folder-panel{max-height:260px}.admin-place-list-tools{position:sticky;top:0;z-index:3}.admin-place-list-tools select{min-width:0;flex:1}.admin-place-row{gap:6px;padding:8px}.admin-place-row .name{font-size:11px}.admin-place-row button{padding:7px 8px}.admin-schedule-time-row{grid-template-columns:1fr 1fr}.admin-schedule-actions button{min-width:0}}
 
 
-/* v1.6.4：店舗・施設管理の操作を目的別に整理 */
+/* v1.7.0：店舗・施設管理の操作を目的別に整理 */
 .admin-place-control-group{margin:10px 0;padding:12px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc}
 .admin-place-control-heading{display:flex;align-items:center;gap:7px;min-height:22px;color:#334155}
 .admin-place-control-heading [data-lucide]{width:16px;height:16px;color:#0f766e}
@@ -341,13 +341,108 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
  .admin-place-list-summary{align-items:flex-start;flex-direction:column;gap:2px}
 }
 
+
+/* v1.7.0 — 管理画面デザインシステム */
+:root{--admin-ink:#172033;--admin-muted:#64748b;--admin-line:#e5eaf0;--admin-soft:#f6f8fb;--admin-accent:#0f766e}
+.admin-subpage{background:#f4f7fa;padding:calc(18px + env(safe-area-inset-top)) 18px calc(30px + env(safe-area-inset-bottom))}
+.admin-subpage-inner{width:min(1040px,100%)}
+.admin-subpage-header{gap:13px;margin:0 auto 18px;padding:8px 0 15px;background:#f4f7fa}
+.admin-subpage-back{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border:1px solid #dce3eb;border-radius:11px;background:#fff;color:#475569;font-size:12px;font-weight:800;box-shadow:0 1px 2px #0f172a08}
+.admin-subpage-back [data-lucide]{width:16px;height:16px}
+.admin-subpage-title{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:-.035em;color:#172033}
+.admin-subpage-title [data-lucide]{width:22px;height:22px;color:#0f766e;stroke-width:1.8}
+.admin-subpage-card{padding:22px;border:1px solid #e5eaf0;border-radius:19px;background:#fff;box-shadow:0 8px 30px #0f172a08}
+.admin-dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.admin-menu-card{min-height:92px;padding:18px;border-radius:16px;border-color:#e5eaf0;box-shadow:0 2px 8px #0f172a06}
+.admin-menu-card-main{gap:13px}
+.admin-menu-icon{width:44px;height:44px;border-radius:13px;background:#eef8f6;color:#0f766e;display:grid;place-items:center;flex:0 0 44px}
+.admin-menu-icon [data-lucide]{width:21px;height:21px;stroke-width:1.75}
+.admin-menu-name{font-size:14px;letter-spacing:-.02em}
+.admin-menu-desc{font-size:11px;line-height:1.65;color:#718096}
+.admin-menu-card .admin-menu-arrow{font-size:0}
+.admin-menu-card .admin-menu-arrow:after{content:"";display:block;width:8px;height:8px;border-top:1.7px solid #94a3b8;border-right:1.7px solid #94a3b8;transform:rotate(45deg)}
+.admin-dashboard-heading{display:flex;align-items:center;gap:9px;margin:24px 0 10px;color:#64748b;font-size:10px;font-weight:900;letter-spacing:.12em}
+.admin-dashboard-heading:after{content:"";height:1px;flex:1;background:#e8edf2}
+.admin-subpage-intro{padding:13px 15px;border:1px solid #d7eeea;border-radius:12px;background:#f2faf8;color:#456a65;font-size:12px}
+.admin-section-title{display:block;margin:17px 0 7px;color:#475569;font-size:12px}
+.admin-subpage-card .auth-input,.admin-subpage-card input,.admin-subpage-card select,.admin-subpage-card textarea{min-height:43px;border:1px solid #dce3eb;border-radius:10px;padding:10px 12px;color:#172033;font-size:13px;box-shadow:none}
+.admin-subpage-card input:focus,.admin-subpage-card select:focus,.admin-subpage-card textarea:focus,.admin-place-form input:focus,.admin-place-form select:focus,.admin-place-form textarea:focus{border-color:#5aa99f;box-shadow:0 0 0 3px #0f766e14;outline:none}
+.admin-subpage-card .auth-btn,.admin-place-actions .auth-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:11px;font-size:13px;font-weight:800;box-shadow:none}
+.admin-subpage-card .auth-btn [data-lucide],.admin-place-actions [data-lucide]{width:16px;height:16px}
+.admin-secondary-btn{background:#f1f5f9!important;color:#475569!important;border:1px solid #e2e8f0!important}
+.admin-editor-heading{display:flex;align-items:center;gap:9px;margin:2px 0 10px;font-size:14px;color:#1e293b}
+.admin-editor-heading [data-lucide]{width:18px;height:18px;color:#0f766e;stroke-width:1.8}
+.admin-subpage-card hr{border-top:1px solid #edf1f5!important;margin:23px 0!important}
+.admin-place-layout{grid-template-columns:220px minmax(0,1fr);gap:14px;margin-top:17px;align-items:start}
+.admin-place-folder-panel,.admin-place-list-panel{padding:14px;border:1px solid #e6ebf1;border-radius:15px;background:#fff}
+.admin-place-folder-panel{position:sticky;top:72px}
+.admin-folder-head strong,.admin-list-head strong{font-size:13px;color:#1e293b}
+.admin-folder-note{font-size:10px;line-height:1.7;color:#94a3b8}
+.admin-folder-main{min-height:36px;padding:8px 9px;border-radius:9px;font-size:12px}
+.admin-folder-main.active{background:#eaf6f3;color:#0f766e}
+.admin-place-search input{height:43px!important;border-color:#dce3eb!important;border-radius:10px!important;padding-left:13px!important;font-size:12px!important}
+.admin-place-search button,.admin-list-head button{min-height:38px;border:1px solid #e2e8f0!important;border-radius:9px!important;background:#fff!important;color:#64748b!important;font-weight:800}
+.admin-place-control-group{margin:12px 0;padding:14px;border:1px solid #e8edf2;border-radius:13px;background:#f9fbfc}
+.admin-place-selection-tools{background:#f1f8f7;border-color:#d5ebe7}
+.admin-place-control-heading{gap:9px}
+.admin-place-control-heading strong{font-size:12px;color:#334155}
+.admin-place-control-heading [data-lucide]{width:17px;height:17px}
+.admin-place-control select{height:42px;border-radius:9px;font-size:12px}
+.admin-place-help{font-size:11px;color:#64748b;line-height:1.65}
+.admin-place-row{padding:12px;border-color:#e8edf2;border-radius:12px;margin-bottom:8px;gap:10px}
+.admin-place-row .name{font-size:13px;color:#1e293b}
+.admin-place-row .name small{font-size:10px;color:#8491a2}
+.admin-place-row button{min-height:34px;border-radius:9px;font-size:11px;font-weight:800}
+.admin-place-edit{background:#edf7f5;color:#0f766e;border:1px solid #d5ebe7!important}
+.admin-place-delete{background:#fff5f5;color:#c24141;border:1px solid #f5dddd!important}
+.admin-place-form{width:min(820px,calc(100vw - 28px));max-height:92vh;padding:22px;border:1px solid #e3e9ef;border-radius:20px;background:#f8fafc;box-shadow:0 24px 80px #0f172a40}
+.admin-place-form>label{margin:14px 0 6px;color:#475569;font-size:11px}
+.admin-place-form input,.admin-place-form select,.admin-place-form textarea{min-height:42px;border:1px solid #dce3eb;border-radius:10px;padding:10px 12px;font-size:13px}
+.admin-place-form textarea{min-height:84px}
+.admin-coordinate-note,.admin-place-upload{color:#8491a2;font-size:10px;line-height:1.7}
+.admin-place-actions{position:sticky;bottom:-22px;margin:20px -22px -22px;padding:13px 22px calc(13px + env(safe-area-inset-bottom));background:#f8fafcf2;border-top:1px solid #e7edf2;backdrop-filter:blur(10px)}
+.place-live-preview{margin-top:20px;padding:14px;border:1px solid #dce8e7;border-radius:15px;background:linear-gradient(145deg,#f7fbfa,#f8fafc)}
+.place-live-preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px;color:#334155;font-size:12px;font-weight:900}
+.place-live-preview-head>span{display:flex;align-items:center;gap:7px}.place-live-preview-head [data-lucide]{width:16px;height:16px;color:#0f766e}
+.place-live-preview-head small{font-size:10px;color:#94a3b8;font-weight:500}
+.place-preview-card{display:flex;align-items:flex-start;gap:12px;padding:14px;border:1px solid #e5eaf0;border-radius:13px;background:#fff;box-shadow:0 3px 12px #0f172a08}
+.place-preview-pin{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;color:#fff;background:#0f766e;border-radius:9px;box-shadow:0 2px 5px #0f172a18}
+.place-preview-pin [data-lucide]{width:20px;height:20px;stroke-width:1.8}
+.place-preview-copy{min-width:0;flex:1}.place-preview-kicker{font-size:9px;font-weight:900;letter-spacing:.08em;color:#0f766e}
+.place-preview-copy h4{margin:3px 0 4px;color:#172033;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.place-preview-copy p{margin:0;color:#64748b;font-size:11px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.place-preview-copy .place-preview-description{margin-top:6px;color:#8491a2}
+.place-preview-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}.place-preview-tags span{padding:4px 7px;border-radius:99px;background:#f1f5f9;color:#64748b;font-size:9px;font-weight:700}
+.place-preview-image{width:82px;height:82px;flex:0 0 82px;object-fit:cover;border-radius:10px;background:#f1f5f9;border:1px solid #e5eaf0}
+.place-preview-map-label{display:flex;justify-content:space-between;gap:10px;margin-top:9px;padding:9px 11px;border-radius:9px;background:#fff;color:#94a3b8;font-size:10px}.place-preview-map-label strong{color:#475569;font-size:11px}
+.app-about-preview-label{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:900;color:#64748b}.app-about-preview-label [data-lucide]{width:14px;height:14px;color:#0f766e}
+.stepper-vertical strong{border-radius:13px;color:#172033}.delay-arrow{border-radius:10px;background:#f1f5f9}
+.admin-schedule-row{padding:12px;border-radius:12px;border-color:#e7edf2}
+.admin-schedule-row .name{font-size:13px}.admin-schedule-edit,.admin-schedule-delete{padding:8px 11px!important;border-radius:9px!important;font-weight:800}
+.admin-schedule-form{padding:14px;border:1px solid #e5eaf0;border-radius:13px;background:#f8fafc}
+.admin-place-form [data-lucide],.admin-subpage [data-lucide]{stroke-width:1.8}
+@media(max-width:700px){
+ .admin-subpage{padding-left:12px;padding-right:12px}.admin-subpage-card{padding:15px;border-radius:15px}.admin-subpage-title{font-size:17px}.admin-dashboard{grid-template-columns:1fr}.admin-menu-card{min-height:82px;padding:14px}.admin-place-layout{grid-template-columns:1fr}.admin-place-folder-panel{position:static;max-height:220px}.admin-place-form{padding:15px}.admin-place-actions{bottom:-15px;margin:18px -15px -15px;padding:11px 15px calc(11px + env(safe-area-inset-bottom))}.place-preview-image{width:68px;height:68px;flex-basis:68px}
+}
+@media(max-width:390px){.place-live-preview-head{align-items:flex-start;flex-direction:column;gap:3px}.place-preview-card{gap:9px;padding:10px}.place-preview-pin{width:36px;height:36px;flex-basis:36px}.place-preview-image{width:56px;height:56px;flex-basis:56px}}
+
+.admin-account-summary{display:flex;align-items:center;gap:11px;padding:14px 16px;border:1px solid #dcebe8;border-radius:14px;background:#f3faf8;color:#466b66;font-size:12px;line-height:1.65;margin:8px 0 18px}
+.admin-account-summary [data-lucide]{width:22px;height:22px;flex:0 0 22px;color:#0f766e;stroke-width:1.8}
+.admin-label-choice [data-lucide]{width:15px;height:15px;color:#0f766e;flex:0 0 auto}
+.modal-title h3 [data-lucide]{width:18px;height:18px;vertical-align:-3px;color:#0f766e}
+
+#app-title [data-lucide],h1 [data-lucide],.map-tab [data-lucide],.location-btn [data-lucide],.dance-legend-fixed-notice [data-lucide],.modal-title h3 [data-lucide],.notify-guide-card h4 [data-lucide],.notify-step summary [data-lucide],.search-result [data-lucide]{width:17px;height:17px;vertical-align:-3px;stroke-width:1.8}
+.search-result{display:flex;align-items:center;gap:8px}.search-result [data-lucide]{flex:0 0 16px;color:#0f766e}.search-result small{margin-left:auto}
+.map-tab{display:inline-flex;align-items:center;gap:7px}.location-btn{display:inline-flex;align-items:center;gap:7px}.dance-legend-fixed-notice{display:flex;align-items:center;gap:8px}
+.notify-step summary{display:flex;align-items:center;gap:8px}.notify-step summary:after{margin-left:auto}
+.modal-title h3{display:flex;align-items:center;gap:8px}
 </style>
 </head>
 <body>
 
 <header class="header">
 <button class="icon-btn" onclick="openDrawer()"><i data-lucide="menu" aria-hidden="true"></i></button>
-<h1>🎆 あつぎ鮎まつり案内</h1>
+<h1><i data-lucide="waves" aria-hidden="true"></i> あつぎ鮎まつり案内</h1>
 <div style="width:40px"></div>
 </header>
 
@@ -357,12 +452,12 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 <section id="map-page" class="page active">
   <div class="map-tools">
     <div class="map-tabs">
-      <button id="map-tab-park" class="map-tab active" onclick="switchMap('park')">🌳 厚木中央公園</button>
-      <button id="map-tab-station" class="map-tab" onclick="switchMap('station')">🚉 本厚木駅周辺</button>
+      <button id="map-tab-park" class="map-tab active" onclick="switchMap('park')"><i data-lucide="trees" aria-hidden="true"></i> 厚木中央公園</button>
+      <button id="map-tab-station" class="map-tab" onclick="switchMap('station')"><i data-lucide="train-front" aria-hidden="true"></i> 本厚木駅周辺</button>
     </div>
   </div>
   <div id="map">
-    <button id="location-btn" class="location-btn" type="button" onclick="toggleMyLocation()" aria-label="現在地を表示">📍 現在地</button>
+    <button id="location-btn" class="location-btn" type="button" onclick="toggleMyLocation()" aria-label="現在地を表示"><i data-lucide="locate-fixed" aria-hidden="true"></i> 現在地</button>
   </div>
   <div id="place-list-resize-handle" class="place-list-resize-handle" role="slider" tabindex="0" aria-label="店舗一覧の表示範囲を上下に調整" aria-orientation="vertical" aria-valuemin="150" aria-valuemax="90" aria-valuenow="42"><span></span></div>
   <div id="place-list" class="map-list"></div>
@@ -370,7 +465,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 
 <section id="schedule-page" class="page">
   <div class="schedule-head">
-    <div class="dance-legend-fixed-notice">🎵 ダンスレジェンドは厚木中央公園で行われています！</div>
+    <div class="dance-legend-fixed-notice"><i data-lucide="music-2" aria-hidden="true"></i> ダンスレジェンドは厚木中央公園で行われています！</div>
     <div id="day-tabs" class="day-tabs"></div>
     <div id="stage-tabs" class="day-tabs stage-tabs" hidden></div>
     <div class="schedule-note">⭐でお気に入り登録。管理者が登録した遅延は、そのイベント自身の開始時間に反映されます。遅延が発生するとスケジュールアイコンに「!」が表示されます。</div>
@@ -421,14 +516,14 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
   </div>
   <div class="side-footer-links">
     <button class="quiet-admin-link" onclick="closeDrawer();openModal('modal-auth')">関係者用ログイン</button>
-    <div>鮎まつり案内 Web　<span id="app-version">v1.6.4</span></div>
+    <div>鮎まつり案内 Web　<span id="app-version">v1.7.0</span></div>
   </div>
  </div>
 </div>
 
 <div id="modal-notify" class="modal" onclick="overlayClose(event,'modal-notify')">
  <div class="modal-card">
-  <div class="modal-title"><h3>🔔 遅延設定</h3><button onclick="closeModal('modal-notify')">×</button></div>
+  <div class="modal-title"><h3><i data-lucide="bell-ring" aria-hidden="true"></i> 遅延設定</h3><button onclick="closeModal('modal-notify')">×</button></div>
   <div class="notice">通知を許可すると、お気に入り登録したイベントの開始前や遅延情報をお知らせします。FCMを使用したバックグラウンド通知に対応しています。通知を許可すると、このページを閉じている場合でも通知を受け取れる構成です。</div>
   <p id="notify-status" style="font-size:13px;color:#6b7280;margin-bottom:8px"></p>
   <button id="notify-btn" class="auth-btn" onclick="requestNotification()">① 通知を許可する</button>
@@ -439,9 +534,9 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
     <p style="font-size:11px;line-height:1.6;color:#9ca3af;margin:8px 0 0">※Web Pushは通知の許可後にFCMへ登録します。ブラウザのサイト設定で通知がブロックされている場合は、先にURL左側のサイト情報から「通知」を許可してください。</p>
   </div>
   <div class="notify-guide-card">
-    <h4>📱 通知設定の見本</h4>
+    <h4><i data-lucide="smartphone" aria-hidden="true"></i> 通知設定の見本</h4>
     <details class="notify-step">
-      <summary>🍎 iPhone➤</summary>
+      <summary><i data-lucide="smartphone" aria-hidden="true"></i> iPhone</summary>
       <div class="notify-step-body">
         <p>①「共有」ボタンをタップ
 ②「表示を増やす」を選択
@@ -452,7 +547,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
       </div>
     </details>
     <details class="notify-step">
-      <summary>🤖 android・パソコン等➤</summary>
+      <summary><i data-lucide="monitor-smartphone" aria-hidden="true"></i> Android・パソコン等</summary>
       <div class="notify-step-body">
         <p>①「メニュー」をタップ
 ②「通知設定」をタップ
@@ -485,7 +580,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 
 <div id="modal-analytics" class="modal" onclick="overlayClose(event,'modal-analytics')">
  <div class="modal-card">
-  <div class="modal-title"><h3>📊 アクセス解析について</h3><button onclick="closeModal('modal-analytics')">×</button></div>
+  <div class="modal-title"><h3><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i> アクセス解析について</h3><button onclick="closeModal('modal-analytics')">×</button></div>
   <div id="analytics-consent-text-settings" class="ga-consent-note"></div>
   <a href="https://support.google.com/analytics/answer/9019185?hl=ja" target="_blank" rel="noopener" style="display:block;margin-top:10px;font-size:12px">Google アナリティクスのプライバシー管理（公式）→</a>
   <p id="analytics-consent-status" style="font-size:11px;color:#6b7280;line-height:1.6;margin-top:9px"></p>
@@ -498,7 +593,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 
 <div id="modal-ga-consent" class="modal">
  <div class="modal-card">
-  <div class="modal-title"><h3>📊 アクセス解析について</h3></div>
+  <div class="modal-title"><h3><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i> アクセス解析について</h3></div>
   <div id="analytics-consent-text-initial" class="ga-consent-note"></div>
   <a href="https://support.google.com/analytics/answer/9019185?hl=ja" target="_blank" rel="noopener" style="display:block;margin-top:10px;font-size:12px">Google アナリティクスのプライバシー管理（公式）→</a>
   <div class="ga-consent-actions">
@@ -510,13 +605,13 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 
 <div id="modal-welcome" class="modal">
  <div class="modal-card">
-  <div class="modal-title"><h3>🎆 鮎まつり案内へようこそ！</h3><button onclick="closeModal('modal-welcome')">×</button></div>
+  <div class="modal-title"><h3><i data-lucide="sparkles" aria-hidden="true"></i> 鮎まつり案内へようこそ！</h3><button onclick="closeModal('modal-welcome')">×</button></div>
   <div class="notice">厚木中央公園にてDanceLegend（ダンスレジェンド）を開催します！！</div>
   <p style="line-height:1.8;font-size:13px">見たいイベントを⭐お気に入り登録すると、開始時間の10分前にウェブ内でリマインドします。また、開始時刻の変更・遅延情報もお知らせします。ぜひ通知権限を許可して、快適に鮎まつりをお楽しみください！</p>
   <div class="notify-guide-card" style="margin-top:10px">
-    <h4>📱 通知を受け取るには</h4>
+    <h4><i data-lucide="smartphone" aria-hidden="true"></i> 通知を受け取るには</h4>
     <details class="notify-step">
-      <summary>🍎 iPhone➤</summary>
+      <summary><i data-lucide="smartphone" aria-hidden="true"></i> iPhone</summary>
       <div class="notify-step-body">
         <p>①「共有」ボタンをタップ
 ②「表示を増やす」を選択
@@ -527,7 +622,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
       </div>
     </details>
     <details class="notify-step">
-      <summary>🤖 android・パソコン等➤</summary>
+      <summary><i data-lucide="monitor-smartphone" aria-hidden="true"></i> Android・パソコン等</summary>
       <div class="notify-step-body">
         <p>①「メニュー」をタップ
 ②「通知設定」をタップ
@@ -547,7 +642,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 
 <div id="modal-notice" class="modal" onclick="overlayClose(event,'modal-notice')">
  <div class="modal-card">
-  <div class="modal-title"><h3>📢 お知らせ</h3><button onclick="closeModal('modal-notice')">×</button></div>
+  <div class="modal-title"><h3><i data-lucide="megaphone" aria-hidden="true"></i> お知らせ</h3><button onclick="closeModal('modal-notice')">×</button></div>
   <div id="notice-main-box" class="notice">
    <strong id="notice-title" style="white-space:pre-wrap"></strong>
    <div id="notice-body" style="white-space:pre-wrap;margin-top:5px"></div>
@@ -558,18 +653,18 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 
 <div id="modal-about" class="modal" onclick="overlayClose(event,'modal-about')">
  <div class="modal-card">
-  <div class="modal-title"><h3>ℹ️ Webサイトについて</h3><button onclick="closeModal('modal-about')">×</button></div>
+  <div class="modal-title"><h3><i data-lucide="info" aria-hidden="true"></i> Webサイトについて</h3><button onclick="closeModal('modal-about')">×</button></div>
   <div id="app-about-text" style="line-height:1.8;font-size:14px;white-space:pre-wrap">このWebサイトでは、あつぎ鮎まつりの会場・イベント情報を確認できます。</div>
  </div>
 </div>
 
 <div id="modal-auth" class="modal" onclick="overlayClose(event,'modal-auth')">
  <div class="modal-card">
-  <div class="modal-title"><h3>🛠️ 関係者ログイン</h3><button onclick="closeModal('modal-auth')">×</button></div>
+  <div class="modal-title"><h3><i data-lucide="shield-check" aria-hidden="true"></i> 関係者ログイン</h3><button onclick="closeModal('modal-auth')">×</button></div>
   <p style="font-size:11px;color:#6b7280;margin:-5px 0 8px">この画面は管理者用です。管理者として登録されたGoogleアカウントでログインしてください。</p>
   <div id="auth-login">
    <div class="manager-login-note">
-    👤 管理者として登録されたGoogleアカウントでログインしてください。<br>
+    <i data-lucide="user-round" aria-hidden="true"></i> 管理者として登録されたGoogleアカウントでログインしてください。<br>
     登録されていないアカウントでは管理画面を利用できません。
    </div>
    <button id="google-manager-login" class="manager-login-btn" type="button" onclick="loginWithGoogle()">
@@ -581,8 +676,8 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
    <p id="user-name" style="font-weight:800"></p>
    <p id="admin-status" style="font-size:12px;color:#6b7280;margin:5px 0 10px"></p>
    <div id="admin-controls" class="admin-box" style="display:none">
-    <h4 style="font-size:16px">🛠️ 管理者メニュー</h4>
-    <div class="admin-account-summary">管理者用の設定画面です。変更したい項目を選択してください。各設定画面から、このメニューに戻ることができます。</div>
+    <h4 class="admin-editor-heading"><i data-lucide="layout-dashboard" aria-hidden="true"></i> 管理者メニュー</h4>
+    <div class="admin-account-summary"><i data-lucide="shield-check" aria-hidden="true"></i><span>管理者メニュー<br>変更したい項目を選択してください。各設定画面から、ここに戻ることができます。</span></div>
     <div class="admin-dashboard-heading">イベント運営</div>
     <div class="admin-dashboard">
       <button type="button" class="admin-menu-card" onclick="openAdminPage('notification')">
@@ -605,7 +700,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 
    <div id="admin-page-notification" class="admin-subpage">
     <div class="admin-subpage-inner">
-      <div class="admin-subpage-header"><button type="button" class="admin-subpage-back" onclick="closeAdminPage()">← 戻る</button><div class="admin-subpage-title">🔔 遅延設定</div></div>
+      <div class="admin-subpage-header"><button type="button" class="admin-subpage-back" onclick="closeAdminPage()"><i data-lucide="arrow-left" aria-hidden="true"></i> 戻る</button><div class="admin-subpage-title"><i data-lucide="bell-ring" aria-hidden="true"></i> 遅延設定</div></div>
       <div class="admin-subpage-card">
         <p class="admin-subpage-intro">開催日とイベントを選び、遅延時間を設定します。保存すると、対象イベントの開始時刻と利用者への通知に反映されます。</p>
         <label class="admin-section-title" for="admin-day">① 開催日</label>
@@ -617,8 +712,8 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
           <strong id="delay-value">0分</strong>
           <button type="button" class="delay-arrow" onclick="changeDelay(-1)" aria-label="1分減らす">▼</button>
         </div>
-        <button class="auth-btn" onclick="saveDelay()">📢 遅延を保存して配信</button>
-        <button class="auth-btn" style="background:#f3f4f6;color:#374151" onclick="setDelay(0)">↺ 0分に戻す</button>
+        <button class="auth-btn" onclick="saveDelay()"><i data-lucide="send" aria-hidden="true"></i> 遅延を保存して配信</button>
+        <button class="auth-btn admin-secondary-btn" onclick="setDelay(0)"><i data-lucide="rotate-ccw" aria-hidden="true"></i> 0分に戻す</button>
         <p style="font-size:11px;color:#6b7280;margin-top:8px">0〜120分。▲▼を1分ずつ変更できます。設定したイベント自身だけに反映します。</p>
       </div>
     </div>
@@ -626,10 +721,10 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 
    <div id="admin-page-places" class="admin-subpage">
     <div class="admin-subpage-inner">
-      <div class="admin-subpage-header"><button type="button" class="admin-subpage-back" onclick="closeAdminPage()">← 戻る</button><div class="admin-subpage-title">🏪 店舗・施設設定</div></div>
+      <div class="admin-subpage-header"><button type="button" class="admin-subpage-back" onclick="closeAdminPage()"><i data-lucide="arrow-left" aria-hidden="true"></i> 戻る</button><div class="admin-subpage-title"><i data-lucide="store" aria-hidden="true"></i> 店舗・施設管理</div></div>
       <div class="admin-subpage-card">
         <p class="admin-migrate-note">店舗情報はFirebaseから読み込みます。ここから追加・編集・削除できます。</p>
-        <button class="auth-btn" style="margin-top:7px" onclick="openPlaceEditor()">＋ 新しい店舗・施設を追加</button>
+        <button class="auth-btn admin-primary-action" style="margin-top:7px" onclick="openPlaceEditor()"><i data-lucide="plus" aria-hidden="true"></i> 店舗・施設を追加</button>
         <div class="admin-place-layout">
           <div class="admin-place-folder-panel">
             <div class="admin-folder-head"><strong><i data-lucide="folder" aria-hidden="true"></i> 管理フォルダ</strong><button type="button" class="admin-folder-add" onclick="createAdminPlaceFolder()" aria-label="フォルダを追加" title="フォルダを追加"><i data-lucide="folder-plus" aria-hidden="true"></i></button></div>
@@ -689,8 +784,8 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
           </div>
           <label>マップ上の表示</label>
           <div class="admin-label-options">
-            <label class="admin-label-choice"><input type="radio" name="place-label-mode" value="icon" checked onchange="togglePlaceMapLabelInput()"> 📍 アイコン</label>
-            <label class="admin-label-choice"><input type="radio" name="place-label-mode" value="name" onchange="togglePlaceMapLabelInput()"> 🏪 店舗名</label>
+            <label class="admin-label-choice"><input type="radio" name="place-label-mode" value="icon" checked onchange="togglePlaceMapLabelInput()"><i data-lucide="map-pin" aria-hidden="true"></i> アイコン</label>
+            <label class="admin-label-choice"><input type="radio" name="place-label-mode" value="name" onchange="togglePlaceMapLabelInput()"><i data-lucide="store" aria-hidden="true"></i> 店舗名</label>
           </div>
           <div id="place-map-label-field" style="display:none">
             <label>マップ表示名</label><input id="place-map-label" placeholder="例：焼きそば、厚木店">
@@ -706,13 +801,22 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
             <div><label id="coord-b-label">Y座標</label><input id="place-coord-b" inputmode="decimal" placeholder="例：380"></div>
           </div>
           <div class="admin-coordinate-note">座標は手入力できます。地図をタップすると、その座標が入力欄にも反映されます。</div>
-          <label class="admin-label-choice" style="margin-top:8px"><input id="place-picker-show-existing" type="checkbox" onchange="togglePlacePickerExistingPins()"> 📍 すでに登録されているピンを表示</label>
+          <label class="admin-label-choice" style="margin-top:8px"><input id="place-picker-show-existing" type="checkbox" onchange="togglePlacePickerExistingPins()"><i data-lucide="map-pinned" aria-hidden="true"></i> すでに登録されているピンを表示</label>
           <div class="admin-coordinate-note">ONにすると、現在選んでいるマップの登録済み店舗・施設を座標決め用の地図に表示します。編集中のピンは除外します。</div>
           <div id="place-picker-map" class="admin-place-map-picker"></div>
           <div id="place-location-text" class="admin-place-location">地図をタップして位置を指定してください。</div>
           <label>画像ファイル名</label><input id="place-image-name" placeholder="例：yakisoba.jpg">
           <div class="admin-place-upload">GitHubのリポジトリの <code>images/stores/</code> に画像を置き、ここには<strong>画像のファイル名と拡張子だけ</strong>入力します。例：<code>yakisoba.jpg</code>。</div>
-          <div class="admin-place-actions"><button class="auth-btn" onclick="savePlaceFromAdmin()">💾 保存</button><button class="auth-btn" style="background:#f3f4f6;color:#374151" onclick="closePlaceEditor()">キャンセル</button></div>
+          <section class="place-live-preview" aria-live="polite">
+            <div class="place-live-preview-head"><span><i data-lucide="eye" aria-hidden="true"></i> 公開画面プレビュー</span><small>入力内容がすぐ反映されます</small></div>
+            <article class="place-preview-card">
+              <div id="place-preview-pin" class="place-preview-pin"><i id="place-preview-icon" data-lucide="store" aria-hidden="true"></i></div>
+              <div class="place-preview-copy"><div class="place-preview-kicker" id="place-preview-kind">店舗</div><h4 id="place-preview-name">店舗・施設名</h4><p id="place-preview-detail">短い説明がここに表示されます</p><p id="place-preview-description" class="place-preview-description">詳細説明がここに表示されます</p><div id="place-preview-tags" class="place-preview-tags"><span>中央公園</span><span>画像なし</span></div></div>
+              <img id="place-preview-image" class="place-preview-image" alt="登録画像のプレビュー" hidden>
+            </article>
+            <div class="place-preview-map-label"><span>マップ表示</span><strong id="place-preview-map-label">アイコン表示</strong></div>
+          </section>
+          <div class="admin-place-actions"><button class="auth-btn admin-save-btn" onclick="savePlaceFromAdmin()"><i data-lucide="save" aria-hidden="true"></i> 保存する</button><button class="auth-btn admin-secondary-btn" onclick="closePlaceEditor()"><i data-lucide="x" aria-hidden="true"></i> キャンセル</button></div>
         </div>
       </div>
     </div>
@@ -720,9 +824,9 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 
    <div id="admin-page-appinfo" class="admin-subpage">
     <div class="admin-subpage-inner">
-      <div class="admin-subpage-header"><button type="button" class="admin-subpage-back" onclick="closeAdminPage()">← 戻る</button><div class="admin-subpage-title">ℹ️ このWebサイトについて</div></div>
+      <div class="admin-subpage-header"><button type="button" class="admin-subpage-back" onclick="closeAdminPage()"><i data-lucide="arrow-left" aria-hidden="true"></i> 戻る</button><div class="admin-subpage-title"><i data-lucide="settings-2" aria-hidden="true"></i> Webサイト情報</div></div>
       <div class="admin-subpage-card app-about-editor">
-        <h4 style="margin-bottom:6px">📢 お知らせ</h4>
+        <h4 class="admin-editor-heading"><i data-lucide="megaphone" aria-hidden="true"></i> お知らせ</h4>
         <p class="admin-migrate-note">メニューの「お知らせ」を開いたときに表示する内容を変更できます。緑色の枠内と、その下の補足文を別々に編集できます。改行もそのまま表示されます。</p>
         <label style="display:block;font-size:11px;font-weight:800;color:#4b5563;margin:8px 0 5px">お知らせの見出し</label>
         <input id="admin-notice-title" class="auth-input" placeholder="例：あつぎ鮎まつり案内 仮版">
@@ -730,43 +834,43 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
         <textarea id="admin-notice-body" placeholder="お知らせの本文を入力してください。"></textarea>
         <label style="display:block;font-size:11px;font-weight:800;color:#4b5563;margin:8px 0 5px">枠の外の補足文</label>
         <textarea id="admin-notice-footer" placeholder="補足文を入力してください。空欄にもできます。"></textarea>
-        <button class="auth-btn" style="margin-top:8px" onclick="saveNoticeText()">💾 お知らせを保存</button>
+        <button class="auth-btn admin-save-btn" style="margin-top:8px" onclick="saveNoticeText()"><i data-lucide="save" aria-hidden="true"></i> お知らせを保存</button>
         <p id="admin-notice-status" style="font-size:11px;color:#6b7280;line-height:1.6;margin-top:8px"></p>
         <hr style="margin:16px 0;border:none;border-top:1px dashed var(--border)">
-        <h4 style="margin-bottom:6px">📝 アンケート</h4>
+        <h4 class="admin-editor-heading"><i data-lucide="clipboard-list" aria-hidden="true"></i> アンケート</h4>
         <p class="admin-migrate-note">メニューに表示するアンケートのリンク先を設定できます。URLを空欄にすると、一般公開メニューの「アンケート」は非表示になります。</p>
         <label style="display:block;font-size:11px;font-weight:800;color:#4b5563;margin:8px 0 5px">アンケートURL</label>
         <input id="admin-survey-url" class="auth-input" type="url" inputmode="url" placeholder="https://example.com/survey">
-        <button class="auth-btn" style="margin-top:8px" onclick="saveSurveyUrl()">💾 アンケートURLを保存</button>
+        <button class="auth-btn admin-save-btn" style="margin-top:8px" onclick="saveSurveyUrl()"><i data-lucide="save" aria-hidden="true"></i> アンケートURLを保存</button>
         <p id="admin-survey-status" style="font-size:11px;color:#6b7280;line-height:1.6;margin-top:8px"></p>
         <hr style="margin:16px 0;border:none;border-top:1px dashed var(--border)">
-        <h4 style="margin-bottom:6px">ℹ️ このWebサイトについて</h4>
+        <h4 class="admin-editor-heading"><i data-lucide="info" aria-hidden="true"></i> このWebサイトについて</h4>
         <p class="admin-migrate-note">文章を編集すると、下の表示例がすぐに更新されます。実際に表示される画面を見ながら調整できます。</p>
         <label style="display:block;font-size:11px;font-weight:800;color:#4b5563;margin:8px 0 5px" for="admin-app-about-text">表示する文章</label>
         <textarea id="admin-app-about-text" oninput="renderAppAboutEditorPreview()" placeholder="このWebサイトで確認できる情報や、利用方法を入力してください。"></textarea>
         <div class="app-about-preview-wrap">
-          <div class="app-about-preview-label">メニューから開いたときの表示</div>
+          <div class="app-about-preview-label"><i data-lucide="eye" aria-hidden="true"></i> メニューから開いたときの表示</div>
           <div class="app-about-preview-modal">
-            <div class="app-about-preview-head"><span>ℹ️ Webサイトについて</span><span class="app-about-preview-close">×</span></div>
+            <div class="app-about-preview-head"><span><i data-lucide="info" aria-hidden="true"></i> Webサイトについて</span><span class="app-about-preview-close">×</span></div>
             <div id="admin-app-about-preview" class="app-about-preview-text">このWebサイトでは、あつぎ鮎まつりの会場・イベント情報を確認できます。</div>
           </div>
         </div>
         <div class="app-about-preview-wrap">
-          <div class="app-about-preview-label">初めて開いたときの表示</div>
+          <div class="app-about-preview-label"><i data-lucide="sparkles" aria-hidden="true"></i> 初めて開いたときの表示</div>
           <div class="app-about-preview-modal">
-            <div class="app-about-preview-head"><span>ℹ️ このWebサイトについて</span><span class="app-about-preview-close">×</span></div>
+            <div class="app-about-preview-head"><span><i data-lucide="info" aria-hidden="true"></i> このWebサイトについて</span><span class="app-about-preview-close">×</span></div>
             <div id="admin-app-about-intro-preview" class="app-about-preview-highlight">このWebサイトでは、あつぎ鮎まつりの会場・イベント情報を確認できます。</div>
             <p class="app-about-preview-subtext">まずはこのWebサイトでできることをご確認ください。</p>
             <div class="app-about-preview-next">次へ</div>
           </div>
         </div>
-        <button class="auth-btn" style="margin-top:8px" onclick="saveAppAboutText()">💾 この文章を保存</button>
+        <button class="auth-btn admin-save-btn" style="margin-top:8px" onclick="saveAppAboutText()"><i data-lucide="save" aria-hidden="true"></i> この文章を保存</button>
         <p id="admin-app-about-status" style="font-size:11px;color:#6b7280;line-height:1.6;margin-top:8px" aria-live="polite"></p>
         <hr style="margin:16px 0;border:none;border-top:1px dashed var(--border)">
         <label style="display:block;font-size:11px;font-weight:800;color:#4b5563;margin:8px 0 5px">Google アナリティクス同意画面の文面</label>
         <p class="admin-migrate-note">初回に表示する「アクセス解析について」の説明文を変更できます。「同意する」「同意しない」のボタンは固定で表示されます。</p>
         <textarea id="admin-analytics-consent-text" placeholder="Google アナリティクスについての説明を入力してください。"></textarea>
-        <button class="auth-btn" style="margin-top:8px" onclick="saveAnalyticsConsentText()">💾 同意画面の文面を保存</button>
+        <button class="auth-btn admin-save-btn" style="margin-top:8px" onclick="saveAnalyticsConsentText()"><i data-lucide="save" aria-hidden="true"></i> 同意画面の文面を保存</button>
         <p id="admin-analytics-consent-status" style="font-size:11px;color:#6b7280;line-height:1.6;margin-top:8px"></p>
       </div>
     </div>
@@ -774,7 +878,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 
    <div id="admin-page-schedule" class="admin-subpage">
     <div class="admin-subpage-inner">
-      <div class="admin-subpage-header"><button type="button" class="admin-subpage-back" onclick="closeAdminPage()">← 戻る</button><div class="admin-subpage-title">📅 ダンスレジェンドスケジュール</div></div>
+      <div class="admin-subpage-header"><button type="button" class="admin-subpage-back" onclick="closeAdminPage()"><i data-lucide="arrow-left" aria-hidden="true"></i> 戻る</button><div class="admin-subpage-title"><i data-lucide="calendar-days" aria-hidden="true"></i> スケジュール管理</div></div>
       <div class="admin-subpage-card">
         <p class="admin-migrate-note">スケジュールはFirebaseを正本として管理します。ここから追加・編集・削除できます。</p>
         <select id="admin-schedule-date" class="auth-input" onchange="renderAdminScheduleList()"></select>
@@ -787,7 +891,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
           <div class="admin-schedule-time-row"><input id="schedule-start" class="auth-input" type="time"><input id="schedule-end" class="auth-input" type="time"></div>
           <label>イベント名</label><input id="schedule-name" class="auth-input" placeholder="例：オープニングセレモニー">
           <label>会場・場所（任意）</label><input id="schedule-venue" class="auth-input" placeholder="例：中央公園 メインステージ">
-          <div class="admin-schedule-actions"><button class="auth-btn" onclick="saveScheduleFromAdmin()">💾 保存</button><button class="auth-btn" style="background:#f3f4f6;color:#374151" onclick="closeScheduleEditor()">キャンセル</button></div>
+          <div class="admin-schedule-actions"><button class="auth-btn admin-save-btn" onclick="saveScheduleFromAdmin()"><i data-lucide="save" aria-hidden="true"></i> 保存する</button><button class="auth-btn" style="background:#f3f4f6;color:#374151" onclick="closeScheduleEditor()">キャンセル</button></div>
         </div>
       </div>
     </div>
@@ -1480,7 +1584,7 @@ async function saveAppAboutText(){
     console.error(err);
     if(status)status.textContent="保存できませんでした。通信状態を確認して、もう一度お試しください。";
   }finally{
-    if(button){button.disabled=false;button.textContent="💾 この文章を保存";}
+    if(button){button.disabled=false;button.innerHTML="<i data-lucide=\"save\" aria-hidden=\"true\"></i> この文章を保存";refreshLucideIcons(button);}
   }
 }
 function saveAnalyticsConsentText(){
@@ -1668,16 +1772,17 @@ function searchMenu(){
   let out="";
   places.slice(0,6).forEach(p=>{
     out+=`<button class="search-result" onclick="closeDrawer();focusPlace('${p.id}')">
-      📍 ${p.name}<small>${p.detail}</small>
+      <i data-lucide="map-pin" aria-hidden="true"></i> ${escapeHtml(p.name)}<small>${escapeHtml(p.detail||"")}</small>
     </button>`;
   });
   events.slice(0,8).forEach(e=>{
     out+=`<button class="search-result" onclick="closeDrawer();switchPage('schedule-page');switchDay(${e.dateKey})">
-      🕒 ${e.name}<small>${e.dateLabel||e.dateKey}・${e.time}${e.venue?`・${e.venue}`:""}</small>
+      <i data-lucide="clock" aria-hidden="true"></i> ${escapeHtml(e.name)}<small>${escapeHtml(e.dateLabel||e.dateKey)}・${escapeHtml(e.time||"")}${e.venue?`・${escapeHtml(e.venue)}`:""}</small>
     </button>`;
   });
 
   el.innerHTML=out || '<div style="font-size:12px;color:#6b7280;padding:9px 3px">該当する会場・イベントがありません</div>';
+  refreshLucideIcons(el);
 }
 
 const STATION_MAP_BOUNDS=[[35.4315,139.3510],[35.4490,139.3770]];
@@ -1764,7 +1869,7 @@ function stopMyLocation(){
   if(myLocationMarker){map.removeLayer(myLocationMarker);myLocationMarker=null;}
   if(myAccuracyCircle){map.removeLayer(myAccuracyCircle);myAccuracyCircle=null;}
   const btn=document.getElementById("location-btn");
-  if(btn){btn.classList.remove("active");btn.textContent="📍 現在地";}
+  if(btn){btn.classList.remove("active");btn.innerHTML="<i data-lucide=\"locate-fixed\" aria-hidden=\"true\"></i> 現在地";refreshLucideIcons(btn);}
 }
 function toggleMyLocation(){
   if(currentMap!=="station")return;
@@ -1775,7 +1880,7 @@ function toggleMyLocation(){
   }
   const btn=document.getElementById("location-btn");
   btn.classList.add("active");
-  btn.textContent="📍 現在地を取得中…";
+  btn.innerHTML="<i data-lucide=\"loader-circle\" aria-hidden=\"true\"></i> 現在地を取得中…";refreshLucideIcons(btn);
   locationWatchId=navigator.geolocation.watchPosition(position=>{
     const lat=position.coords.latitude;
     const lng=position.coords.longitude;
@@ -1787,7 +1892,7 @@ function toggleMyLocation(){
     if(!myAccuracyCircle){
       myAccuracyCircle=L.circle(ll,{radius:accuracy,color:"#2563eb",weight:1,fillColor:"#2563eb",fillOpacity:.12,interactive:false}).addTo(map);
     }else myAccuracyCircle.setLatLng(ll).setRadius(accuracy);
-    btn.textContent="📍 現在地を表示中";
+    btn.innerHTML="<i data-lucide=\"locate-fixed\" aria-hidden=\"true\"></i> 現在地を表示中";refreshLucideIcons(btn);
   },error=>{
     stopMyLocation();
     if(error.code===1) alert("現在地の利用が許可されていません。ブラウザのサイト設定から許可できます。");
@@ -2502,6 +2607,37 @@ function setPlacePinChoices(p){
   }
 }
 
+function updatePlaceEditorPreview(){
+  const get=id=>document.getElementById(id);
+  const name=get("place-name")?.value.trim()||"店舗・施設名";
+  const detail=get("place-detail")?.value.trim()||"短い説明がここに表示されます";
+  const description=get("place-description")?.value.trim()||"詳細説明がここに表示されます";
+  const type=get("place-type")?.value||"shop";
+  const typeNames={shop:"店舗",food:"飲食",stage:"ステージ・会場",info:"案内・施設",toilet:"トイレ"};
+  const icon=toLucideName(get("place-icon")?.value||"fa-store");
+  const color=get("place-pin-color")?.value||"#0f766e";
+  const shape=get("place-pin-shape")?.value||"rect";
+  const map=get("place-map")?.value||"park";
+  const imageName=normalizePlaceImageName(get("place-image-name")?.value||"");
+  const labelMode=document.querySelector('input[name="place-label-mode"]:checked')?.value||"icon";
+  const mapLabel=get("place-map-label")?.value.trim()||"";
+  const put=(id,value)=>{const el=get(id);if(el)el.textContent=value;};
+  put("place-preview-name",name);put("place-preview-detail",detail);put("place-preview-description",description);put("place-preview-kind",typeNames[type]||"店舗・施設");
+  put("place-preview-map-label",labelMode==="name"?(mapLabel||name):"アイコン表示");
+  const pin=get("place-preview-pin");if(pin){pin.style.background=color;pin.style.borderRadius=shape==="circle"?"50%":"9px";}
+  const iconEl=get("place-preview-icon");if(iconEl){iconEl.setAttribute("data-lucide",icon);}
+  const tags=get("place-preview-tags");if(tags)tags.innerHTML=`<span>${map==="station"?"本厚木駅周辺":"中央公園"}</span><span>${imageName?"画像あり":"画像なし"}</span><span>設置名：${escapeHtml(get("place-placement-name")?.value.trim()||"0")}</span>`;
+  const img=get("place-preview-image");
+  if(img){if(imageName){img.hidden=false;img.onerror=()=>{img.hidden=true;};img.onload=()=>{img.hidden=false;};img.src=`images/stores/${encodeURIComponent(imageName)}`;}else{img.hidden=true;img.removeAttribute("src");}}
+  refreshLucideIcons(get("admin-place-form")||document);
+}
+function bindPlaceEditorPreview(){
+  const form=document.getElementById("admin-place-form");if(!form||form.dataset.previewBound==="1")return;
+  form.dataset.previewBound="1";
+  form.addEventListener("input",e=>{if(e.target.matches("input,textarea,select"))updatePlaceEditorPreview();});
+  form.addEventListener("change",e=>{if(e.target.matches("input,textarea,select"))updatePlaceEditorPreview();});
+}
+
 function openPlaceEditor(id=null){
   if(!currentUserIsAdmin){alert("管理者権限が必要です。");return;}
   const form=document.getElementById("admin-place-form");
@@ -2539,6 +2675,9 @@ function openPlaceEditor(id=null){
   placePickerPosition=p ? (p.map==="station" ? {lat:p.lat,lng:p.lng} : {x:p.x,y:p.y}) : null;
   resetPlacePicker();
   togglePlaceMapLabelInput();
+  bindPlaceEditorPreview();
+  updatePlaceEditorPreview();
+  refreshLucideIcons(form);
   setTimeout(()=>placePickerMap?.invalidateSize(),80);
 }
 function closePlaceEditor(){
@@ -2741,9 +2880,10 @@ function openAdminPage(section){
   const page=document.getElementById(`admin-page-${section}`);
   if(!page)return;
   page.classList.add("show");
+  refreshLucideIcons(page);
   if(section==="notification")loadAdminDays();
   if(section==="appinfo"){renderAppAbout();renderAppAboutEditorPreview();}
-  if(section==="schedule"){renderAdminScheduleDates();renderAdminScheduleList();}
+  if(section==="schedule"){renderAdminScheduleDates();renderAdminScheduleList();refreshLucideIcons(page);}
   if(section==="places"){loadAdminPlaceFolders(true).finally(()=>{renderAdminPlaceFolderTree();renderAdminPlaceFolderSelect();renderAdminPlaceMoveFolderSelect();const sortEl=document.getElementById("admin-place-sort");if(sortEl)sortEl.value=adminPlaceSortMode;renderAdminPlaceList();});}
 }
 function loadAdminDays(){
@@ -3034,7 +3174,7 @@ function initAuth(){
     if(loggedBox)loggedBox.style.display="block";
     const name=document.getElementById("user-name"),status=document.getElementById("admin-status");
     if(name)name.textContent=user.displayName||user.email||"管理者アカウント";
-    if(status){status.textContent="🛡️ 管理者権限あり";status.style.color="#166534";}
+    if(status){status.textContent="管理者権限あり";status.style.color="#166534";}
     if(controls)controls.style.display="block";
     loadAdminDays();renderAdminScheduleDates();renderAdminScheduleList();loadAdminPlaceFolders(true).finally(()=>renderAdminPlaceList());
   });
