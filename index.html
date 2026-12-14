@@ -237,7 +237,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
   transition: transform .28s cubic-bezier(.22,.8,.25,1), opacity .22s ease;
 }
 
-/* v1.6.3 管理画面・マップ領域レイアウト改善 */
+/* v1.6.4 管理画面・マップ領域レイアウト改善 */
 .admin-dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
 .admin-dashboard-heading{font-size:13px;font-weight:900;color:#374151;margin:16px 0 4px}
 .admin-account-summary{padding:12px 13px;border:1px solid #dbeafe;border-radius:12px;background:#eff6ff;color:#1e40af;font-size:11px;line-height:1.6;margin:8px 0 14px}
@@ -267,13 +267,15 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 @media(min-width:900px){.admin-dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-subpage-inner{width:min(900px,100%)}}
 
 
-/* v1.6.3：線画アイコンと管理画面の操作性 */
+/* v1.6.4：線画アイコンと管理画面の操作性 */
 [data-lucide]{width:1.15em;height:1.15em;stroke-width:1.8;vertical-align:middle;flex:0 0 auto}
 .icon-btn [data-lucide]{width:21px;height:21px}
 .bottom button [data-lucide]{width:21px;height:21px}
 .side-btn [data-lucide]{width:17px;height:17px;margin-right:7px}
 .admin-menu-icon [data-lucide]{width:22px;height:22px;stroke-width:1.7}
 .admin-folder-icon{width:14px;height:14px;color:#b7791f;stroke-width:1.8}
+.admin-folder-head strong{display:inline-flex;align-items:center;gap:7px}.admin-folder-head strong [data-lucide]{width:16px;height:16px;color:#b7791f}
+.admin-folder-add{width:32px;height:30px;display:grid;place-items:center}.admin-folder-add [data-lucide],.admin-folder-add-child [data-lucide],.admin-folder-rename [data-lucide],.admin-folder-delete [data-lucide]{width:14px;height:14px;stroke-width:1.9}
 .admin-folder-rename{border:0;background:#f8fafc;color:#64748b;border-radius:6px;width:25px;height:25px}
 .admin-folder-delete,.admin-folder-add-child,.admin-folder-rename{display:grid;place-items:center;flex:0 0 25px}
 .admin-folder-head{gap:8px;flex-wrap:wrap}
@@ -289,6 +291,55 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 .admin-subpage-header{position:sticky;top:0;z-index:5;padding:7px 0;background:var(--bg)}
 .admin-subpage-card{box-shadow:0 2px 8px #0f172a08}
 @media(max-width:640px){.admin-place-layout{gap:8px}.admin-place-folder-panel{max-height:260px}.admin-place-list-tools{position:sticky;top:0;z-index:3}.admin-place-list-tools select{min-width:0;flex:1}.admin-place-row{gap:6px;padding:8px}.admin-place-row .name{font-size:11px}.admin-place-row button{padding:7px 8px}.admin-schedule-time-row{grid-template-columns:1fr 1fr}.admin-schedule-actions button{min-width:0}}
+
+
+/* v1.6.4：店舗・施設管理の操作を目的別に整理 */
+.admin-place-control-group{margin:10px 0;padding:12px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc}
+.admin-place-control-heading{display:flex;align-items:center;gap:7px;min-height:22px;color:#334155}
+.admin-place-control-heading [data-lucide]{width:16px;height:16px;color:#0f766e}
+.admin-place-control-heading strong{font-size:12px;font-weight:900}
+.admin-place-control-heading>span:last-child{margin-left:auto;font-size:10px;color:#64748b}
+.admin-place-filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.admin-place-control{display:flex;flex-direction:column;gap:5px;min-width:0}
+.admin-place-control>span{font-size:10px;font-weight:800;color:#64748b}
+.admin-place-control select{width:100%;min-width:0;height:40px;padding:0 32px 0 10px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#1f2937;font-size:12px;outline:none}
+.admin-place-control select:focus,.admin-place-search input:focus{border-color:#0f766e;box-shadow:0 0 0 3px #99f6e455}
+.admin-place-selection-tools{background:#f0fdfa;border-color:#99f6e4}
+.admin-place-selection-tools .admin-place-control-heading [data-lucide]{color:#0f766e}
+.admin-place-selection-count{font-size:11px!important;font-weight:900;color:#0f766e!important}
+.admin-place-help{margin:6px 0 9px;font-size:11px;line-height:1.55;color:#475569}
+.admin-place-move-row{display:flex;align-items:flex-end;gap:8px}
+.admin-place-move-select{flex:1}
+.admin-place-move-row>.move{min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 13px;border:1px solid #0f766e;border-radius:9px;background:#0f766e;color:#fff;font-size:11px;font-weight:900;white-space:nowrap}
+.admin-place-move-row>.move [data-lucide]{width:15px;height:15px}
+.admin-place-selection-actions{display:flex;gap:7px;margin-top:8px}
+.admin-place-selection-actions button{flex:1;min-height:35px;display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#475569;font-size:10px;font-weight:800}
+.admin-place-selection-actions [data-lucide]{width:14px;height:14px}
+.admin-place-list-summary{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:11px 2px 7px;color:#64748b;font-size:10px}
+.admin-place-list-summary span:first-child{font-size:11px;font-weight:900;color:#334155}
+.admin-place-row{gap:9px;padding:10px;align-items:center}
+.admin-place-row-check{width:19px;height:19px;cursor:pointer;accent-color:#0f766e}
+.admin-place-row .name{font-size:13px;line-height:1.45}
+.admin-place-row .name small{font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.admin-place-row .placement{font-size:10px;padding:3px 7px}
+.admin-place-row button{min-height:34px;padding:7px 10px;font-size:11px;font-weight:800;white-space:nowrap}
+.admin-place-edit{border:1px solid #99f6e4!important}
+.admin-place-delete{border:1px solid #fecaca!important}
+/* Lucide replaces the original i element with svg; center it against the input itself. */
+.side-search{height:42px;display:flex;align-items:center;margin:2px 0 7px;position:relative}
+.side-search input{display:block;width:100%;height:42px;line-height:20px;padding:0 12px 0 40px;border:1px solid var(--border);border-radius:10px;background:#f8fafc;outline:none;font-size:13px}
+.side-search>svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);display:block;width:17px;height:17px;margin:0;color:#64748b;pointer-events:none;stroke-width:1.9}
+.side-search input::placeholder{color:#94a3b8;opacity:1}
+@media(max-width:640px){
+ .admin-place-filter-grid{grid-template-columns:1fr 1fr;gap:7px}
+ .admin-place-control-group{padding:10px}
+ .admin-place-move-row{align-items:stretch;flex-direction:column}
+ .admin-place-move-row>.move{width:100%;min-height:42px}
+ .admin-place-row{gap:7px;padding:9px}
+ .admin-place-row .name{font-size:12px}
+ .admin-place-row button{padding:7px 8px}
+ .admin-place-list-summary{align-items:flex-start;flex-direction:column;gap:2px}
+}
 
 </style>
 </head>
@@ -370,7 +421,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
   </div>
   <div class="side-footer-links">
     <button class="quiet-admin-link" onclick="closeDrawer();openModal('modal-auth')">関係者用ログイン</button>
-    <div>鮎まつり案内 Web　<span id="app-version">v1.6.3</span></div>
+    <div>鮎まつり案内 Web　<span id="app-version">v1.6.4</span></div>
   </div>
  </div>
 </div>
@@ -581,7 +632,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
         <button class="auth-btn" style="margin-top:7px" onclick="openPlaceEditor()">＋ 新しい店舗・施設を追加</button>
         <div class="admin-place-layout">
           <div class="admin-place-folder-panel">
-            <div class="admin-folder-head"><strong>📁 管理フォルダ</strong><button type="button" class="admin-folder-add" onclick="createAdminPlaceFolder()">＋</button></div>
+            <div class="admin-folder-head"><strong><i data-lucide="folder" aria-hidden="true"></i> 管理フォルダ</strong><button type="button" class="admin-folder-add" onclick="createAdminPlaceFolder()" aria-label="フォルダを追加" title="フォルダを追加"><i data-lucide="folder-plus" aria-hidden="true"></i></button></div>
             <div class="admin-folder-note">ここでの分類は管理画面だけに反映されます。フォルダの中にフォルダも作れます。</div>
             <div id="admin-place-folder-tree" class="admin-folder-tree"></div>
           </div>
@@ -591,18 +642,30 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
               <input id="admin-place-search" type="search" placeholder="店舗名・設置名・検索キーワードで検索" aria-label="店舗・施設を検索" oninput="changeAdminPlaceSearch(this.value)" style="flex:1;border:1px solid var(--border);border-radius:9px;padding:9px 10px;background:#fff;outline:none;font-size:12px">
               <button type="button" onclick="clearAdminPlaceSearch()" style="border:1px solid var(--border);background:#f8fafc;color:#4b5563;border-radius:8px;padding:8px 9px;font-size:11px;white-space:nowrap">クリア</button>
             </div>
-            <div class="admin-place-list-tools">
-              <span id="admin-place-selection-count" class="admin-place-selection-count">0件選択中</span>
-              <select id="admin-place-kind-filter" onchange="changeAdminPlaceKindFilter(this.value)" aria-label="店舗・施設の種類"><option value="all">店舗・施設すべて</option><option value="shop">店舗のみ</option><option value="facility">施設のみ</option></select>
-              <select id="admin-place-sort" onchange="changeAdminPlaceSort(this.value)" aria-label="店舗の表示順">
-                <option value="name">あいうえお順</option>
-                <option value="placement">店舗設置名順</option>
-              </select>
-              <select id="admin-place-move-folder" aria-label="移動先フォルダ"></select>
-              <button type="button" onclick="selectAllAdminPlaces()">すべて選択</button>
-              <button type="button" onclick="clearAdminPlaceSelection()">選択解除</button>
-              <button type="button" class="move" onclick="moveSelectedAdminPlaces()">選択した店舗を移動</button>
-            </div>
+            <section class="admin-place-control-group" aria-label="表示条件">
+              <div class="admin-place-control-heading"><i data-lucide="sliders-horizontal" aria-hidden="true"></i><strong>表示条件</strong><span>一覧を絞り込む・並べ替える</span></div>
+              <div class="admin-place-filter-grid">
+                <label class="admin-place-control"><span>表示する種類</span>
+                  <select id="admin-place-kind-filter" onchange="changeAdminPlaceKindFilter(this.value)" aria-label="表示する種類"><option value="all">店舗・施設すべて</option><option value="shop">店舗のみ</option><option value="facility">施設のみ</option></select>
+                </label>
+                <label class="admin-place-control"><span>並び順</span>
+                  <select id="admin-place-sort" onchange="changeAdminPlaceSort(this.value)" aria-label="並び順"><option value="name">名前順（あいうえお）</option><option value="placement">店舗設置名順（A-1など）</option></select>
+                </label>
+              </div>
+            </section>
+            <section class="admin-place-control-group admin-place-selection-tools" aria-label="店舗の選択とフォルダ移動">
+              <div class="admin-place-control-heading"><i data-lucide="folder-input" aria-hidden="true"></i><strong>フォルダへ移動</strong><span id="admin-place-selection-count" class="admin-place-selection-count">0件選択中</span></div>
+              <p class="admin-place-help">移動したい店舗・施設にチェックを入れ、移動先を選んでください。</p>
+              <div class="admin-place-move-row">
+                <label class="admin-place-control admin-place-move-select"><span>移動先フォルダ</span><select id="admin-place-move-folder" aria-label="移動先フォルダ"></select></label>
+                <button type="button" class="move" onclick="moveSelectedAdminPlaces()"><i data-lucide="folder-symlink" aria-hidden="true"></i> 選択した項目を移動</button>
+              </div>
+              <div class="admin-place-selection-actions">
+                <button type="button" onclick="selectAllAdminPlaces()"><i data-lucide="list-checks" aria-hidden="true"></i> 表示中をすべて選択</button>
+                <button type="button" onclick="clearAdminPlaceSelection()"><i data-lucide="x-circle" aria-hidden="true"></i> 選択を解除</button>
+              </div>
+            </section>
+            <div class="admin-place-list-summary"><span id="admin-place-visible-count">0件表示</span><span>チェックした項目だけが移動対象になります</span></div>
             <div id="admin-place-list" class="admin-place-list"></div>
           </div>
         </div>
@@ -1013,8 +1076,8 @@ function renderAdminPlaceFolderTree(){
       return `<div>
         <div class="admin-folder-node" style="padding-left:${depth*12}px">
           <button type="button" class="admin-folder-main ${active?"active":""}" onclick="selectAdminPlaceFolder('${escapeHtml(f.id)}')"><i data-lucide="folder" class="admin-folder-icon" aria-hidden="true"></i><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(f.name)}</span><span class="count">${count}</span></button>
-          <button type="button" class="admin-folder-add-child" onclick="event.stopPropagation();createAdminPlaceFolder('${escapeHtml(f.id)}')" title="この中にフォルダを作成" aria-label="子フォルダを追加">＋</button>
-          ${f.system?"":`<button type="button" class="admin-folder-rename" onclick="event.stopPropagation();renameAdminPlaceFolder('${escapeHtml(f.id)}')" title="フォルダ名を変更" aria-label="フォルダ名を変更">✎</button><button type="button" class="admin-folder-delete" onclick="event.stopPropagation();deleteAdminPlaceFolder('${escapeHtml(f.id)}')" title="フォルダを削除" aria-label="フォルダを削除">×</button>`}
+          <button type="button" class="admin-folder-add-child" onclick="event.stopPropagation();createAdminPlaceFolder('${escapeHtml(f.id)}')" title="この中にフォルダを作成" aria-label="子フォルダを追加"><i data-lucide="folder-plus" aria-hidden="true"></i></button>
+          ${f.system?"":`<button type="button" class="admin-folder-rename" onclick="event.stopPropagation();renameAdminPlaceFolder('${escapeHtml(f.id)}')" title="フォルダ名を変更" aria-label="フォルダ名を変更"><i data-lucide="pencil" aria-hidden="true"></i></button><button type="button" class="admin-folder-delete" onclick="event.stopPropagation();deleteAdminPlaceFolder('${escapeHtml(f.id)}')" title="フォルダを削除" aria-label="フォルダを削除"><i data-lucide="trash-2" aria-hidden="true"></i></button>`}
         </div>${hasChild?node(f.id,depth+1):""}
       </div>`;
     }).join("");
@@ -1025,7 +1088,7 @@ function renderAdminPlaceFolderTree(){
 function renderAdminPlaceMoveFolderSelect(){
   const el=document.getElementById("admin-place-move-folder");if(!el)return;
   const sorted=[...adminPlaceFolders].sort((a,b)=>getAdminPlaceFolderPath(a.id).join("/").localeCompare(getAdminPlaceFolderPath(b.id).join("/"),"ja"));
-  el.innerHTML=sorted.map(f=>{
+  el.innerHTML=`<option value="" selected disabled>移動先フォルダを選択してください</option>`+sorted.map(f=>{
     const depth=Math.max(0,getAdminPlaceFolderPath(f.id).length-1);
     return `<option value="${escapeHtml(f.id)}">${"　".repeat(depth)}${escapeHtml(f.name)}</option>`;
   }).join("");
@@ -1099,11 +1162,12 @@ async function moveSelectedAdminPlaces(){
   const ids=[...selectedAdminPlaceIds].filter(id=>placeData.some(p=>String(p.id)===String(id)));
   if(!ids.length){alert("移動する店舗を選択してください。");return;}
   const target=document.getElementById("admin-place-move-folder")?.value||"";
-  const label=target?`「${getAdminPlaceFolderLabel(target)}」`:"「未分類」";
+  if(!target){alert("先に移動先フォルダを選択してください。");return;}
+  const label=`「${getAdminPlaceFolderLabel(target)}」`;
   if(!confirm(`${ids.length}件の店舗・施設を${label}へ移動しますか？`))return;
   const updates={};
   ids.forEach(id=>{
-    const folderId=target||ADMIN_UNCLASSIFIED_FOLDER_ID;
+    const folderId=target;
     adminPlaceFolderAssignments[id]=folderId;
     updates[`places/${id}/adminFolderId`]=folderId;
   });
@@ -2645,17 +2709,22 @@ function renderAdminPlaceList(){
   renderAdminPlaceMoveFolderSelect();
   const list=sortAdminPlaceList(getFilteredAdminPlaceList());
   const title=document.getElementById("admin-place-list-title");
-  if(title)title.textContent=currentAdminPlaceFolderId?`📁 ${getAdminPlaceFolderLabel(currentAdminPlaceFolderId)}`:"すべての店舗・施設";
+  if(title)title.textContent=currentAdminPlaceFolderId?getAdminPlaceFolderLabel(currentAdminPlaceFolderId):"すべての店舗・施設";
+  const visibleCount=document.getElementById("admin-place-visible-count");
+  if(visibleCount)visibleCount.textContent=`${list.length}件表示`;
   el.innerHTML=list.map(p=>{
-    const folderId=adminPlaceFolderAssignments[p.id]||"";
-    const folderText=folderId?`📁 ${escapeHtml(getAdminPlaceFolderLabel(folderId))}`:"📦 未分類";
+    const folderId=adminPlaceFolderAssignments[p.id]||ADMIN_UNCLASSIFIED_FOLDER_ID;
+    const folderText=escapeHtml(getAdminPlaceFolderLabel(folderId));
     const checked=selectedAdminPlaceIds.has(String(p.id))?"checked":"";
     const placement=String(p.placementName||"").trim();
+    const isFacility=["info","toilet","stage"].includes(String(p.type||"")) || String(p.pinShape||"")==="circle";
+    const kindLabel=isFacility?"施設":"店舗";
     const imageName=normalizePlaceImageName(p.image);
-    const imageBadge=imageName?`<span class="admin-place-image-badge" title="画像ファイル名：${escapeHtml(imageName)}">🖼️ 画像あり</span>`:"";
-    return `<div class="admin-place-row"><input class="admin-place-row-check" type="checkbox" ${checked} onchange="toggleAdminPlaceSelection('${escapeHtml(p.id)}',this.checked)" aria-label="${escapeHtml(p.name)}を選択"><div class="name">${escapeHtml(p.name)}<small>${p.map==="station"?"🚉 本厚木駅周辺":"🌳 中央公園"} ・ ${folderText}</small><span class="placement">設置名：${placement?escapeHtml(placement):"未設定"}</span>${imageBadge}</div><button class="admin-place-edit" onclick="openPlaceEditor('${escapeHtml(p.id)}')">編集</button><button class="admin-place-delete" onclick="deletePlaceFromAdmin('${escapeHtml(p.id)}')">削除</button></div>`;
-  }).join("") || '<div style="font-size:11px;color:#6b7280;padding:8px">このフォルダには店舗情報がありません。</div>';
+    const imageBadge=imageName?`<span class="admin-place-image-badge" title="画像ファイル名：${escapeHtml(imageName)}">画像あり</span>`:"";
+    return `<div class="admin-place-row"><input class="admin-place-row-check" type="checkbox" ${checked} onchange="toggleAdminPlaceSelection('${escapeHtml(p.id)}',this.checked)" aria-label="${escapeHtml(p.name)}を選択"><div class="name">${escapeHtml(p.name)}<small>${kindLabel} ・ ${p.map==="station"?"本厚木駅周辺":"中央公園"} ・ ${folderText}</small><span class="placement">設置名：${placement?escapeHtml(placement):"未設定"}</span>${imageBadge}</div><button class="admin-place-edit" onclick="openPlaceEditor('${escapeHtml(p.id)}')">編集</button><button class="admin-place-delete" onclick="deletePlaceFromAdmin('${escapeHtml(p.id)}')">削除</button></div>`;
+  }).join("") || '<div style="font-size:12px;color:#64748b;padding:16px;text-align:center;border:1px dashed #cbd5e1;border-radius:10px;background:#f8fafc">該当する店舗・施設がありません。<br>フォルダや表示条件を変更してみてください。</div>';
   refreshLucideIcons(el);
+  refreshLucideIcons(document.getElementById("admin-page-places"));
   updateAdminPlaceSelectionCount();
 }
 function escapeHtml(v){return String(v??"").replace(/[&<>'"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]));}
