@@ -27,7 +27,7 @@ button,input,select{font:inherit}
 .icon-btn{border:0;background:none;width:40px;height:40px;font-size:19px;color:#374151}
 .page{display:none;height:100%;min-height:0;overflow:hidden;position:relative}.page.active{display:flex;flex-direction:column}
 .map-tools{background:white;padding:8px;border-bottom:1px solid var(--border)}
-.map-tabs{display:flex;gap:7px}.map-tab{flex:1;border:1px solid var(--border);background:#f3f4f6;border-radius:10px;padding:10px 6px;font-weight:700;color:#4b5563}
+.map-tabs{display:flex;gap:7px;justify-content:center;align-items:stretch}.map-tab{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;text-align:center;border:1px solid var(--border);background:#f3f4f6;border-radius:10px;padding:10px 6px;font-weight:700;color:#4b5563}
 .map-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
 #map{height:38vh;min-height:240px;flex:0 0 38vh;background:#fff;position:relative;z-index:1}
 .location-btn{position:absolute;right:12px;bottom:12px;z-index:650;border:1px solid #d1d5db;background:#fff;color:#374151;border-radius:11px;padding:9px 11px;font-weight:800;box-shadow:0 2px 8px #0003}.location-btn:active{transform:scale(.97)}.location-btn.active{background:#eff6ff;color:#2563eb;border-color:#93c5fd}.location-note{font-size:11px;color:#6b7280;padding:6px 2px 0;line-height:1.5}.leaflet-control-attribution{font-size:10px}
@@ -237,7 +237,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
   transition: transform .28s cubic-bezier(.22,.8,.25,1), opacity .22s ease;
 }
 
-/* v1.7.0 管理画面・マップ領域レイアウト改善 */
+/* v1.7.2 管理画面・マップ領域レイアウト改善 */
 .admin-dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
 .admin-dashboard-heading{font-size:13px;font-weight:900;color:#374151;margin:16px 0 4px}
 .admin-account-summary{padding:12px 13px;border:1px solid #dbeafe;border-radius:12px;background:#eff6ff;color:#1e40af;font-size:11px;line-height:1.6;margin:8px 0 14px}
@@ -267,7 +267,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 @media(min-width:900px){.admin-dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-subpage-inner{width:min(900px,100%)}}
 
 
-/* v1.7.0：線画アイコンと管理画面の操作性 */
+/* v1.7.2：線画アイコンと管理画面の操作性 */
 [data-lucide]{width:1.15em;height:1.15em;stroke-width:1.8;vertical-align:middle;flex:0 0 auto}
 .icon-btn [data-lucide]{width:21px;height:21px}
 .bottom button [data-lucide]{width:21px;height:21px}
@@ -293,7 +293,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 @media(max-width:640px){.admin-place-layout{gap:8px}.admin-place-folder-panel{max-height:260px}.admin-place-list-tools{position:sticky;top:0;z-index:3}.admin-place-list-tools select{min-width:0;flex:1}.admin-place-row{gap:6px;padding:8px}.admin-place-row .name{font-size:11px}.admin-place-row button{padding:7px 8px}.admin-schedule-time-row{grid-template-columns:1fr 1fr}.admin-schedule-actions button{min-width:0}}
 
 
-/* v1.7.0：店舗・施設管理の操作を目的別に整理 */
+/* v1.7.2：店舗・施設管理の操作を目的別に整理 */
 .admin-place-control-group{margin:10px 0;padding:12px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc}
 .admin-place-control-heading{display:flex;align-items:center;gap:7px;min-height:22px;color:#334155}
 .admin-place-control-heading [data-lucide]{width:16px;height:16px;color:#0f766e}
@@ -342,7 +342,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 }
 
 
-/* v1.7.0 — 管理画面デザインシステム */
+/* v1.7.2 — 管理画面デザインシステム */
 :root{--admin-ink:#172033;--admin-muted:#64748b;--admin-line:#e5eaf0;--admin-soft:#f6f8fb;--admin-accent:#0f766e}
 .admin-subpage{background:#f4f7fa;padding:calc(18px + env(safe-area-inset-top)) 18px calc(30px + env(safe-area-inset-bottom))}
 .admin-subpage-inner{width:min(1040px,100%)}
@@ -420,6 +420,23 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 .admin-schedule-row{padding:12px;border-radius:12px;border-color:#e7edf2}
 .admin-schedule-row .name{font-size:13px}.admin-schedule-edit,.admin-schedule-delete{padding:8px 11px!important;border-radius:9px!important;font-weight:800}
 .admin-schedule-form{padding:14px;border:1px solid #e5eaf0;border-radius:13px;background:#f8fafc}
+
+/* v1.7.2：スケジュール編集をその場で開くモーダル */
+.admin-schedule-modal-backdrop{display:none;position:fixed;inset:0;z-index:3800;background:rgba(15,23,42,.48);backdrop-filter:blur(3px)}
+.admin-schedule-modal-backdrop.show{display:block}
+#admin-schedule-form.admin-schedule-form{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3801;width:min(520px,calc(100vw - 28px));max-height:min(88vh,760px);overflow:auto;margin:0;padding:20px;border:1px solid #e5eaf0;border-radius:20px;background:#fff;box-shadow:0 24px 80px rgba(15,23,42,.24)}
+#admin-schedule-form.admin-schedule-form.show{display:block;animation:scheduleModalIn .18s ease-out}
+.admin-schedule-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid #edf1f5}
+.admin-schedule-modal-kicker{font-size:9px;letter-spacing:.12em;font-weight:900;color:#0f766e}
+.admin-schedule-modal-head h3{margin:3px 0 0;font-size:18px;color:#172033}
+.admin-schedule-modal-close{width:36px;height:36px;display:grid;place-items:center;border:1px solid #e5eaf0;border-radius:11px;background:#f8fafc;color:#475569}
+.admin-schedule-modal-close [data-lucide]{width:18px;height:18px}
+#admin-schedule-form.admin-schedule-form label{font-size:12px;color:#475569;margin:12px 0 6px}
+#admin-schedule-form.admin-schedule-form input{min-height:43px;font-size:14px;border-color:#dce4ec;border-radius:10px}
+#admin-schedule-form .admin-schedule-actions{gap:9px;margin-top:18px}
+#admin-schedule-form .admin-schedule-actions button{min-height:44px;border-radius:11px;font-weight:800}
+@keyframes scheduleModalIn{from{opacity:0;transform:translate(-50%,-47%)}to{opacity:1;transform:translate(-50%,-50%)}}
+@media(max-width:520px){#admin-schedule-form.admin-schedule-form{width:calc(100vw - 22px);max-height:88vh;padding:17px;border-radius:17px}.admin-schedule-time-row{gap:8px}}
 .admin-place-form [data-lucide],.admin-subpage [data-lucide]{stroke-width:1.8}
 @media(max-width:700px){
  .admin-subpage{padding-left:12px;padding-right:12px}.admin-subpage-card{padding:15px;border-radius:15px}.admin-subpage-title{font-size:17px}.admin-dashboard{grid-template-columns:1fr}.admin-menu-card{min-height:82px;padding:14px}.admin-place-layout{grid-template-columns:1fr}.admin-place-folder-panel{position:static;max-height:220px}.admin-place-form{padding:15px}.admin-place-actions{bottom:-15px;margin:18px -15px -15px;padding:11px 15px calc(11px + env(safe-area-inset-bottom))}.place-preview-image{width:68px;height:68px;flex-basis:68px}
@@ -516,7 +533,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
   </div>
   <div class="side-footer-links">
     <button class="quiet-admin-link" onclick="closeDrawer();openModal('modal-auth')">関係者用ログイン</button>
-    <div>鮎まつり案内 Web　<span id="app-version">v1.7.0</span></div>
+    <div>鮎まつり案内 Web　<span id="app-version">v1.7.2</span></div>
   </div>
  </div>
 </div>
@@ -884,7 +901,9 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
         <select id="admin-schedule-date" class="auth-input" onchange="renderAdminScheduleList()"></select>
         <button class="auth-btn" style="margin-top:7px" onclick="openScheduleEditor()">＋ 新しい予定を追加</button>
         <div id="admin-schedule-list" class="admin-schedule-list"></div>
-        <div id="admin-schedule-form" class="admin-schedule-form">
+        <div id="admin-schedule-modal-backdrop" class="admin-schedule-modal-backdrop" onclick="closeScheduleEditor()"></div>
+        <div id="admin-schedule-form" class="admin-schedule-form" role="dialog" aria-modal="true" aria-labelledby="admin-schedule-modal-title">
+          <div class="admin-schedule-modal-head"><div><span class="admin-schedule-modal-kicker">SCHEDULE EDITOR</span><h3 id="admin-schedule-modal-title">予定を編集</h3></div><button type="button" class="admin-schedule-modal-close" onclick="closeScheduleEditor()" aria-label="閉じる"><i data-lucide="x" aria-hidden="true"></i></button></div>
           <input type="hidden" id="schedule-edit-id">
           <label>開催日</label><input id="schedule-date" class="auth-input" type="date">
           <label>開始・終了時刻</label>
@@ -2945,10 +2964,19 @@ function openScheduleEditor(id=""){
   document.getElementById("schedule-end").value=e?.end||(e?.time?.split("-")[1]||"").trim();
   document.getElementById("schedule-name").value=e?.name||"";
   document.getElementById("schedule-venue").value=e?.venue||"";
+  const title=document.getElementById("admin-schedule-modal-title");
+  if(title)title.textContent=e?"予定を編集":"新しい予定を追加";
   form.classList.add("show");
-  form.scrollIntoView({behavior:"smooth",block:"nearest"});
+  document.getElementById("admin-schedule-modal-backdrop")?.classList.add("show");
+  document.body.style.overflow="hidden";
+  refreshLucideIcons(form);
+  setTimeout(()=>document.getElementById("schedule-date")?.focus({preventScroll:true}),80);
 }
-function closeScheduleEditor(){document.getElementById("admin-schedule-form")?.classList.remove("show");}
+function closeScheduleEditor(){
+  document.getElementById("admin-schedule-form")?.classList.remove("show");
+  document.getElementById("admin-schedule-modal-backdrop")?.classList.remove("show");
+  document.body.style.overflow="";
+}
 function dateLabelFromKey(key){
   const d=new Date(`${key}T00:00:00`);if(Number.isNaN(d.getTime()))return key;
   return `${d.getMonth()+1}月${d.getDate()}日（${"日月火水木金土"[d.getDay()]}）`;
