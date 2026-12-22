@@ -237,7 +237,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
   transition: transform .28s cubic-bezier(.22,.8,.25,1), opacity .22s ease;
 }
 
-/* v1.7.2 管理画面・マップ領域レイアウト改善 */
+/* v1.7.3 管理画面・マップ領域レイアウト改善 */
 .admin-dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
 .admin-dashboard-heading{font-size:13px;font-weight:900;color:#374151;margin:16px 0 4px}
 .admin-account-summary{padding:12px 13px;border:1px solid #dbeafe;border-radius:12px;background:#eff6ff;color:#1e40af;font-size:11px;line-height:1.6;margin:8px 0 14px}
@@ -267,7 +267,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 @media(min-width:900px){.admin-dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-subpage-inner{width:min(900px,100%)}}
 
 
-/* v1.7.2：線画アイコンと管理画面の操作性 */
+/* v1.7.3：線画アイコンと管理画面の操作性 */
 [data-lucide]{width:1.15em;height:1.15em;stroke-width:1.8;vertical-align:middle;flex:0 0 auto}
 .icon-btn [data-lucide]{width:21px;height:21px}
 .bottom button [data-lucide]{width:21px;height:21px}
@@ -293,7 +293,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 @media(max-width:640px){.admin-place-layout{gap:8px}.admin-place-folder-panel{max-height:260px}.admin-place-list-tools{position:sticky;top:0;z-index:3}.admin-place-list-tools select{min-width:0;flex:1}.admin-place-row{gap:6px;padding:8px}.admin-place-row .name{font-size:11px}.admin-place-row button{padding:7px 8px}.admin-schedule-time-row{grid-template-columns:1fr 1fr}.admin-schedule-actions button{min-width:0}}
 
 
-/* v1.7.2：店舗・施設管理の操作を目的別に整理 */
+/* v1.7.3：店舗・施設管理の操作を目的別に整理 */
 .admin-place-control-group{margin:10px 0;padding:12px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc}
 .admin-place-control-heading{display:flex;align-items:center;gap:7px;min-height:22px;color:#334155}
 .admin-place-control-heading [data-lucide]{width:16px;height:16px;color:#0f766e}
@@ -342,7 +342,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 }
 
 
-/* v1.7.2 — 管理画面デザインシステム */
+/* v1.7.3 — 管理画面デザインシステム */
 :root{--admin-ink:#172033;--admin-muted:#64748b;--admin-line:#e5eaf0;--admin-soft:#f6f8fb;--admin-accent:#0f766e}
 .admin-subpage{background:#f4f7fa;padding:calc(18px + env(safe-area-inset-top)) 18px calc(30px + env(safe-area-inset-bottom))}
 .admin-subpage-inner{width:min(1040px,100%)}
@@ -421,7 +421,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 .admin-schedule-row .name{font-size:13px}.admin-schedule-edit,.admin-schedule-delete{padding:8px 11px!important;border-radius:9px!important;font-weight:800}
 .admin-schedule-form{padding:14px;border:1px solid #e5eaf0;border-radius:13px;background:#f8fafc}
 
-/* v1.7.2：スケジュール編集をその場で開くモーダル */
+/* v1.7.3：スケジュール編集をその場で開くモーダル */
 .admin-schedule-modal-backdrop{display:none;position:fixed;inset:0;z-index:3800;background:rgba(15,23,42,.48);backdrop-filter:blur(3px)}
 .admin-schedule-modal-backdrop.show{display:block}
 #admin-schedule-form.admin-schedule-form{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3801;width:min(520px,calc(100vw - 28px));max-height:min(88vh,760px);overflow:auto;margin:0;padding:20px;border:1px solid #e5eaf0;border-radius:20px;background:#fff;box-shadow:0 24px 80px rgba(15,23,42,.24)}
@@ -533,7 +533,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
   </div>
   <div class="side-footer-links">
     <button class="quiet-admin-link" onclick="closeDrawer();openModal('modal-auth')">関係者用ログイン</button>
-    <div>鮎まつり案内 Web　<span id="app-version">v1.7.2</span></div>
+    <div>鮎まつり案内 Web　<span id="app-version">v1.7.3</span></div>
   </div>
  </div>
 </div>
@@ -541,15 +541,9 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 <div id="modal-notify" class="modal" onclick="overlayClose(event,'modal-notify')">
  <div class="modal-card">
   <div class="modal-title"><h3><i data-lucide="bell-ring" aria-hidden="true"></i> 遅延設定</h3><button onclick="closeModal('modal-notify')">×</button></div>
-  <div class="notice">通知を許可すると、お気に入り登録したイベントの開始前や遅延情報をお知らせします。FCMを使用したバックグラウンド通知に対応しています。通知を許可すると、このページを閉じている場合でも通知を受け取れる構成です。</div>
+  <div class="notice">通知を許可すると、お気に入り登録したイベントの開始前や遅延情報をお知らせします。下のボタンを1回押すと、通知の許可確認と端末登録を続けて行います。</div>
   <p id="notify-status" style="font-size:13px;color:#6b7280;margin-bottom:8px"></p>
-  <button id="notify-btn" class="auth-btn" onclick="requestNotification()">① 通知を許可する</button>
-  <div id="webpush-status-box" style="margin-top:12px;padding:12px;border:1px solid var(--border);border-radius:12px;background:#f8fafc">
-    <strong style="font-size:13px">② Web Push（FCM）</strong>
-    <p id="webpush-status" style="font-size:12px;line-height:1.6;color:#6b7280;margin:6px 0 8px">「通知を許可する」を押すと、ブラウザ本物の通知許可ダイアログが表示されます。許可後にWeb Pushへ登録します。</p>
-    <button id="webpush-btn" class="auth-btn" style="display:none" onclick="enableWebPush()">Web Pushを有効にする</button>
-    <p style="font-size:11px;line-height:1.6;color:#9ca3af;margin:8px 0 0">※Web Pushは通知の許可後にFCMへ登録します。ブラウザのサイト設定で通知がブロックされている場合は、先にURL左側のサイト情報から「通知」を許可してください。</p>
-  </div>
+  <button id="notify-btn" class="auth-btn" onclick="requestNotification()">通知を許可する</button>
   <div class="notify-guide-card">
     <h4><i data-lucide="smartphone" aria-hidden="true"></i> 通知設定の見本</h4>
     <details class="notify-step">
@@ -960,6 +954,7 @@ const FCM_VAPID_PUBLIC_KEY = "BBXrn-R_yF_N7wAtd57t42omm8CusCC9PgGu6Y3KOYferTccOq
 let fcmMessaging = null;
 let fcmToken = "";
 let fcmInitialized = false;
+let fcmLastError = null;
 let notificationPrefs = JSON.parse(localStorage.getItem("ayu_notification_prefs") || "{\"tenMin\":true,\"delay\":true}");
 let unreadFavoriteDelay = JSON.parse(localStorage.getItem("ayu_unread_favorite_delay") || "{}");
 let dismissedFavoriteDelay = JSON.parse(localStorage.getItem("ayu_dismissed_favorite_delay") || "{}");
@@ -2347,67 +2342,32 @@ function showScheduleHint(){
   }
 }
 function updateNotifyUI(){
-  const t=document.getElementById("notify-status"),b=document.getElementById("notify-btn"),ws=document.getElementById("webpush-status"),wb=document.getElementById("webpush-btn");
+  const t=document.getElementById("notify-status"),b=document.getElementById("notify-btn");
   if(!t||!b)return;
+  if(!window.isSecureContext){
+    t.textContent="HTTPSで開くと通知を設定できます。";
+    b.textContent="通知を設定できません";b.disabled=true;return;
+  }
   if(!("Notification" in window)){
     t.textContent="このブラウザは通知に対応していません。";
-    b.disabled=true;
-    if(ws)ws.textContent="Web Push：このブラウザでは利用できません。";
-    if(wb)wb.style.display="none";
-    return;
+    b.textContent="通知を利用できません";b.disabled=true;return;
+  }
+  if(Notification.permission==="denied"){
+    t.textContent="通知がブロックされています。ブラウザのサイト設定で通知を許可してください。";
+    b.textContent="ブラウザの通知設定を確認";b.disabled=true;return;
+  }
+  if(Notification.permission==="granted" && fcmInitialized && fcmToken){
+    t.textContent="通知設定済みです。この端末でお気に入りイベントの通知を受け取れます。";
+    b.textContent="通知設定済み";b.disabled=true;return;
   }
   if(Notification.permission==="granted"){
-    t.textContent="現在：通知は許可されています。";
-    b.textContent="✅ 通知は許可されています";
-    b.disabled=false;
-    if(ws){
-      if(fcmInitialized && fcmToken){
-        ws.textContent="Web Push：有効（FCMへの登録が完了しています）";
-        if(wb)wb.style.display="none";
-      }else{
-        ws.textContent="通知は許可されています。Web Pushを登録できます。";
-        if(wb)wb.style.display="block";
-      }
-    }
-  }else if(Notification.permission==="denied"){
-    t.textContent="現在：通知はブロックされています。ブラウザのサイト設定から変更できます。";
-    b.textContent="⚠️ ブラウザのサイト設定を確認";
-    b.disabled=false;
-    if(ws)ws.textContent="Web Push：未登録（先にブラウザ側の通知を「許可」にしてください）";
-    if(wb)wb.style.display="none";
-  }else{
-    t.textContent="現在：通知は未設定です。";
-    b.textContent="① 通知を許可する";
-    b.disabled=false;
-    if(ws)ws.textContent="まず本物の通知許可ダイアログを表示し、許可後にWeb Push（FCM）を登録します。";
-    if(wb)wb.style.display="none";
+    t.textContent="ブラウザの通知は許可されています。ボタンを押すと、この端末を通知先に登録します。";
+    b.textContent="通知を登録する";b.disabled=false;return;
   }
+  t.textContent="通知を許可すると、この端末を通知先に登録します。";
+  b.textContent="通知を許可する";b.disabled=false;
 }
 
-async function enableWebPush(){
-  const ws=document.getElementById("webpush-status"),wb=document.getElementById("webpush-btn");
-  if(Notification.permission!=="granted"){
-    updateNotifyUI();
-    return;
-  }
-  if(ws)ws.textContent="Web Pushを登録しています…";
-  if(wb)wb.disabled=true;
-  try{
-    const token=await initFCM();
-    if(token){
-      if(ws)ws.textContent="Web Push：有効（FCMへの登録が完了しています）";
-      if(wb){wb.style.display="none";wb.disabled=false;}
-      showInAppToast("Web Push登録完了","この端末をプッシュ通知の送信先として登録しました。");
-    }else{
-      if(ws)ws.textContent="Web Push：登録できませんでした。FirebaseのVAPID設定・Service Worker・ブラウザの対応状況を確認してください。";
-      if(wb)wb.disabled=false;
-    }
-  }catch(err){
-    console.error("Web Push registration error:",err);
-    if(ws)ws.textContent="Web Push：登録に失敗しました。";
-    if(wb)wb.disabled=false;
-  }
-}
 function saveNotifyPrefs(){
   notificationPrefs={
     tenMin:document.getElementById("notify-10min")?.checked!==false,
@@ -2486,8 +2446,6 @@ async function initFCM(){
       return "";
     }
 
-    fcmInitialized=true;
-
     // 一般ユーザーの通知登録はFirebase Authenticationに依存しません。
     // FCMトークンからSHA-256のtokenHashを作り、notificationTokens/{tokenHash}へ保存します。
     const tokenHash = await makeNotificationTokenKey(fcmToken);
@@ -2501,6 +2459,8 @@ async function initFCM(){
       notificationPrefs:notificationPrefs || {tenMin:true,delay:true}
     });
     window.notificationTokenHash = tokenHash;
+    fcmInitialized=true;
+    fcmLastError=null;
 
     fcmMessaging.onMessage(payload=>{
       console.log("FCM foreground message:",payload);
@@ -2513,6 +2473,7 @@ async function initFCM(){
     updateNotifyUI();
     return fcmToken;
   }catch(err){
+    fcmLastError=err;
     console.error("FCM initialization error:",err);
     return "";
   }
@@ -2526,45 +2487,52 @@ function showInAppToast(title,body){
 }
 
 async function requestNotification(closeWelcome=false){
-  // 通知許可の要求は「ユーザーが押した瞬間」の操作として直接実行する。
-  // モーダルを先に閉じたり、別処理を挟んだりせず、requestPermission()をここで呼ぶ。
+  // 通知許可の要求は、利用者が押した操作の中で直接実行する。
   saveNotifyPrefs();
+  const status=document.getElementById("notify-status");
+  const button=document.getElementById("notify-btn");
   if(!window.isSecureContext){
-    alert("通知を許可するにはHTTPSでこのサイトを開いてください。");
+    if(status)status.textContent="HTTPSで開いてください。";
     return;
   }
   if(!("Notification" in window) || typeof Notification.requestPermission!=="function"){
-    alert("このブラウザはWeb通知に対応していません。");
-    return;
-  }
-  if(Notification.permission==="granted"){
-    updateNotifyUI();
-    await enableWebPush();
-    if(closeWelcome)closeModal("modal-welcome");
+    if(status)status.textContent="このブラウザは通知に対応していません。";
     return;
   }
   if(Notification.permission==="denied"){
     updateNotifyUI();
-    alert("このサイトの通知は現在ブロックされています。ブラウザのサイト設定から「通知」を許可すると、次回から通知を受け取れます。ここからはシステムの許可ダイアログを再表示できません。");
+    alert("通知がブロックされています。ブラウザのサイト設定から、このサイトの通知を許可してください。");
     return;
   }
   try{
-    // ここは必ずクリックイベントの同期処理中に呼び出す。
-    const permission=await Notification.requestPermission();
-    updateNotifyUI();
-    ga("notification_permission",{result:permission});
-    if(permission==="granted"){
-      await enableWebPush();
+    if(Notification.permission!=="granted"){
+      // 必ずユーザー操作の直後に許可ダイアログを要求する。
+      const permission=await Notification.requestPermission();
+      ga("notification_permission",{result:permission});
+      if(permission!=="granted"){
+        updateNotifyUI();
+        if(permission==="denied")alert("通知は許可されませんでした。必要な場合はブラウザのサイト設定から変更できます。");
+        return;
+      }
+    }
+    if(status)status.textContent="この端末を通知先に登録しています…";
+    if(button){button.disabled=true;button.textContent="通知を登録しています…";}
+    const token=await initFCM();
+    if(token){
+      updateNotifyUI();
+      showInAppToast("通知設定完了","お気に入りイベントの開始前・遅延情報を受け取れます。");
       if(closeWelcome)closeModal("modal-welcome");
-      // モバイルブラウザでは Notification() が使えない場合があるため、
-      // 許可直後のテスト通知は無理に生成しない。
-      showInAppToast("通知設定完了","お気に入り・遅延情報の通知を受け取れる状態になりました。");
-    }else if(permission==="denied"){
-      alert("通知は許可されませんでした。必要ならブラウザのサイト設定から変更できます。");
+    }else{
+      const reason=fcmLastError?.message || "FCMトークンの取得またはFirebaseへの保存に失敗しました。";
+      if(status)status.textContent="通知の登録に失敗しました。"+reason;
+      if(button){button.disabled=false;button.textContent="もう一度登録する";}
+      console.error("通知登録失敗の詳細:",fcmLastError || reason);
     }
   }catch(err){
-    console.error("Notification permission error:",err);
-    alert("通知の許可画面を開けませんでした。ブラウザの遅延設定をご確認ください。");
+    fcmLastError=err;
+    console.error("Notification setup error:",err);
+    if(status)status.textContent="通知の設定に失敗しました。"+(err?.message || "ブラウザ設定を確認してください。");
+    if(button){button.disabled=false;button.textContent="もう一度登録する";}
   }
 }
 async function initPlaceDataListener(){
