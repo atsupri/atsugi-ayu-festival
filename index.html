@@ -12,7 +12,7 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-messaging-compat.js"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
 <style>
 :root{
@@ -27,7 +27,7 @@ button,input,select{font:inherit}
 .icon-btn{border:0;background:none;width:40px;height:40px;font-size:19px;color:#374151}
 .page{display:none;height:100%;min-height:0;overflow:hidden;position:relative}.page.active{display:flex;flex-direction:column}
 .map-tools{background:white;padding:8px;border-bottom:1px solid var(--border)}
-.map-tabs{display:flex;gap:7px}.map-tab{flex:1;border:1px solid var(--border);background:#f3f4f6;border-radius:10px;padding:10px 6px;font-weight:700;color:#4b5563}
+.map-tabs{display:flex;gap:7px;justify-content:center;align-items:stretch}.map-tab{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;text-align:center;border:1px solid var(--border);background:#f3f4f6;border-radius:10px;padding:10px 6px;font-weight:700;color:#4b5563}
 .map-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
 #map{height:38vh;min-height:240px;flex:0 0 38vh;background:#fff;position:relative;z-index:1}
 .location-btn{position:absolute;right:12px;bottom:12px;z-index:650;border:1px solid #d1d5db;background:#fff;color:#374151;border-radius:11px;padding:9px 11px;font-weight:800;box-shadow:0 2px 8px #0003}.location-btn:active{transform:scale(.97)}.location-btn.active{background:#eff6ff;color:#2563eb;border-color:#93c5fd}.location-note{font-size:11px;color:#6b7280;padding:6px 2px 0;line-height:1.5}.leaflet-control-attribution{font-size:10px}
@@ -50,7 +50,7 @@ button,input,select{font:inherit}
 .event.delayed{border-color:#fca5a5;background:#fff7f7}
 .event-main{flex:1}.time{font-size:13px;color:var(--primary);font-weight:900}.event-name{font-size:15px;font-weight:800;margin-top:3px}.venue{font-size:12px;color:var(--sub);margin-top:5px}
 .delay{margin-top:7px;color:#b91c1c;font-size:12px;font-weight:700}
-.fav{width:42px;height:42px;border:0;background:#f3f4f6;border-radius:50%;font-size:19px;color:#9ca3af}.fav.active{color:#f59e0b;background:#fff7ed}
+.fav{width:42px;height:42px;border:0;background:#f3f4f6;border-radius:50%;font-size:19px;color:#9ca3af}.fav.active{color:#f59e0b;background:#fff7ed}.fav.active [data-lucide]{fill:#f59e0b;stroke:#f59e0b}
 .bottom{height:64px;position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--border);display:flex;z-index:1000}
 .bottom button{flex:1;border:0;background:none;color:#9ca3af;font-size:11px;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center}
 .nav-icon-wrap{position:relative;display:inline-grid;place-items:center}.bottom button i{font-size:19px}.schedule-badge{position:absolute;right:-12px;top:-8px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#dc2626;color:#fff;font-size:10px;font-weight:900;display:grid;place-items:center;border:2px solid #fff}.schedule-badge[hidden]{display:none !important}.bottom button.active{color:var(--primary);font-weight:800}
@@ -221,13 +221,23 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 .ga-consent-actions{display:flex;gap:8px;margin-top:14px}.ga-consent-actions button{flex:1}
 .app-intro-highlight{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:13px;padding:13px;font-size:14px;font-weight:800;line-height:1.7;white-space:pre-wrap}
 .app-about-editor textarea{width:100%;min-height:150px;border:1px solid var(--border);border-radius:10px;padding:10px;background:#fff;resize:vertical;line-height:1.7;outline:none}
+.app-about-preview-wrap{margin:10px 0 16px;padding:12px;border:1px solid #dbe3e7;border-radius:13px;background:#f8fafc}
+.app-about-preview-label{font-size:11px;font-weight:900;color:#64748b;margin-bottom:8px}
+.app-about-preview-modal{max-width:480px;margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 2px 8px #0f172a0a}
+.app-about-preview-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-weight:900;font-size:15px}
+.app-about-preview-close{color:#9ca3af;font-size:20px;font-weight:400}
+.app-about-preview-text{font-size:14px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.app-about-preview-highlight{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:13px;padding:13px;font-size:14px;font-weight:800;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.app-about-preview-subtext{font-size:12px;line-height:1.7;color:#6b7280;margin-top:10px}
+.app-about-preview-next{display:block;width:100%;margin-top:10px;padding:11px;border:0;border-radius:9px;background:var(--primary);color:#fff;font-weight:800;text-align:center}
+
 
 /* メニューの開閉を滑らかに */
 #drawer .drawer-panel, #drawer .drawer-inner {
   transition: transform .28s cubic-bezier(.22,.8,.25,1), opacity .22s ease;
 }
 
-/* v1.6.1 管理画面・マップ領域レイアウト改善 */
+/* v1.7.3 管理画面・マップ領域レイアウト改善 */
 .admin-dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
 .admin-dashboard-heading{font-size:13px;font-weight:900;color:#374151;margin:16px 0 4px}
 .admin-account-summary{padding:12px 13px;border:1px solid #dbeafe;border-radius:12px;background:#eff6ff;color:#1e40af;font-size:11px;line-height:1.6;margin:8px 0 14px}
@@ -256,13 +266,200 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 @media(max-width:640px){.admin-dashboard{grid-template-columns:1fr;gap:9px}.admin-menu-card{min-height:82px;padding:12px}.admin-subpage{padding-left:10px;padding-right:10px}#map-page>#map{min-height:125px}#map-page>.map-list{min-height:135px}}
 @media(min-width:900px){.admin-dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-subpage-inner{width:min(900px,100%)}}
 
+
+/* v1.7.3：線画アイコンと管理画面の操作性 */
+[data-lucide]{width:1.15em;height:1.15em;stroke-width:1.8;vertical-align:middle;flex:0 0 auto}
+.icon-btn [data-lucide]{width:21px;height:21px}
+.bottom button [data-lucide]{width:21px;height:21px}
+.side-btn [data-lucide]{width:17px;height:17px;margin-right:7px}
+.admin-menu-icon [data-lucide]{width:22px;height:22px;stroke-width:1.7}
+.admin-folder-icon{width:14px;height:14px;color:#b7791f;stroke-width:1.8}
+.admin-folder-head strong{display:inline-flex;align-items:center;gap:7px}.admin-folder-head strong [data-lucide]{width:16px;height:16px;color:#b7791f}
+.admin-folder-add{width:32px;height:30px;display:grid;place-items:center}.admin-folder-add [data-lucide],.admin-folder-add-child [data-lucide],.admin-folder-rename [data-lucide],.admin-folder-delete [data-lucide]{width:14px;height:14px;stroke-width:1.9}
+.admin-folder-rename{border:0;background:#f8fafc;color:#64748b;border-radius:6px;width:25px;height:25px}
+.admin-folder-delete,.admin-folder-add-child,.admin-folder-rename{display:grid;place-items:center;flex:0 0 25px}
+.admin-folder-head{gap:8px;flex-wrap:wrap}
+.admin-folder-head strong{font-size:13px}
+.admin-folder-note{font-size:10px;color:#64748b;line-height:1.5}
+.admin-place-folder-panel,.admin-place-list-panel{box-shadow:0 1px 3px #0f172a08}
+.admin-place-row{transition:border-color .15s ease,background .15s ease}
+.admin-place-row:focus-within{border-color:#5eead4;background:#f0fdfa}
+.admin-place-list-tools input{min-width:0;flex:1;border:1px solid var(--border);border-radius:8px;padding:8px 9px;background:#fff}
+.admin-schedule-row{padding:10px;gap:9px}
+.admin-schedule-row .name{font-size:13px;line-height:1.45}
+.admin-schedule-row button{padding:8px 11px;font-size:12px}
+.admin-subpage-header{position:sticky;top:0;z-index:5;padding:7px 0;background:var(--bg)}
+.admin-subpage-card{box-shadow:0 2px 8px #0f172a08}
+@media(max-width:640px){.admin-place-layout{gap:8px}.admin-place-folder-panel{max-height:260px}.admin-place-list-tools{position:sticky;top:0;z-index:3}.admin-place-list-tools select{min-width:0;flex:1}.admin-place-row{gap:6px;padding:8px}.admin-place-row .name{font-size:11px}.admin-place-row button{padding:7px 8px}.admin-schedule-time-row{grid-template-columns:1fr 1fr}.admin-schedule-actions button{min-width:0}}
+
+
+/* v1.7.3：店舗・施設管理の操作を目的別に整理 */
+.admin-place-control-group{margin:10px 0;padding:12px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc}
+.admin-place-control-heading{display:flex;align-items:center;gap:7px;min-height:22px;color:#334155}
+.admin-place-control-heading [data-lucide]{width:16px;height:16px;color:#0f766e}
+.admin-place-control-heading strong{font-size:12px;font-weight:900}
+.admin-place-control-heading>span:last-child{margin-left:auto;font-size:10px;color:#64748b}
+.admin-place-filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.admin-place-control{display:flex;flex-direction:column;gap:5px;min-width:0}
+.admin-place-control>span{font-size:10px;font-weight:800;color:#64748b}
+.admin-place-control select{width:100%;min-width:0;height:40px;padding:0 32px 0 10px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#1f2937;font-size:12px;outline:none}
+.admin-place-control select:focus,.admin-place-search input:focus{border-color:#0f766e;box-shadow:0 0 0 3px #99f6e455}
+.admin-place-selection-tools{background:#f0fdfa;border-color:#99f6e4}
+.admin-place-selection-tools .admin-place-control-heading [data-lucide]{color:#0f766e}
+.admin-place-selection-count{font-size:11px!important;font-weight:900;color:#0f766e!important}
+.admin-place-help{margin:6px 0 9px;font-size:11px;line-height:1.55;color:#475569}
+.admin-place-move-row{display:flex;align-items:flex-end;gap:8px}
+.admin-place-move-select{flex:1}
+.admin-place-move-row>.move{min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 13px;border:1px solid #0f766e;border-radius:9px;background:#0f766e;color:#fff;font-size:11px;font-weight:900;white-space:nowrap}
+.admin-place-move-row>.move [data-lucide]{width:15px;height:15px}
+.admin-place-selection-actions{display:flex;gap:7px;margin-top:8px}
+.admin-place-selection-actions button{flex:1;min-height:35px;display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#475569;font-size:10px;font-weight:800}
+.admin-place-selection-actions [data-lucide]{width:14px;height:14px}
+.admin-place-list-summary{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:11px 2px 7px;color:#64748b;font-size:10px}
+.admin-place-list-summary span:first-child{font-size:11px;font-weight:900;color:#334155}
+.admin-place-row{gap:9px;padding:10px;align-items:center}
+.admin-place-row-check{width:19px;height:19px;cursor:pointer;accent-color:#0f766e}
+.admin-place-row .name{font-size:13px;line-height:1.45}
+.admin-place-row .name small{font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.admin-place-row .placement{font-size:10px;padding:3px 7px}
+.admin-place-row button{min-height:34px;padding:7px 10px;font-size:11px;font-weight:800;white-space:nowrap}
+.admin-place-edit{border:1px solid #99f6e4!important}
+.admin-place-delete{border:1px solid #fecaca!important}
+/* Lucide replaces the original i element with svg; center it against the input itself. */
+.side-search{height:42px;display:flex;align-items:center;margin:2px 0 7px;position:relative}
+.side-search input{display:block;width:100%;height:42px;line-height:20px;padding:0 12px 0 40px;border:1px solid var(--border);border-radius:10px;background:#f8fafc;outline:none;font-size:13px}
+.side-search>svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);display:block;width:17px;height:17px;margin:0;color:#64748b;pointer-events:none;stroke-width:1.9}
+.side-search input::placeholder{color:#94a3b8;opacity:1}
+@media(max-width:640px){
+ .admin-place-filter-grid{grid-template-columns:1fr 1fr;gap:7px}
+ .admin-place-control-group{padding:10px}
+ .admin-place-move-row{align-items:stretch;flex-direction:column}
+ .admin-place-move-row>.move{width:100%;min-height:42px}
+ .admin-place-row{gap:7px;padding:9px}
+ .admin-place-row .name{font-size:12px}
+ .admin-place-row button{padding:7px 8px}
+ .admin-place-list-summary{align-items:flex-start;flex-direction:column;gap:2px}
+}
+
+
+/* v1.7.3 — 管理画面デザインシステム */
+:root{--admin-ink:#172033;--admin-muted:#64748b;--admin-line:#e5eaf0;--admin-soft:#f6f8fb;--admin-accent:#0f766e}
+.admin-subpage{background:#f4f7fa;padding:calc(18px + env(safe-area-inset-top)) 18px calc(30px + env(safe-area-inset-bottom))}
+.admin-subpage-inner{width:min(1040px,100%)}
+.admin-subpage-header{gap:13px;margin:0 auto 18px;padding:8px 0 15px;background:#f4f7fa}
+.admin-subpage-back{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border:1px solid #dce3eb;border-radius:11px;background:#fff;color:#475569;font-size:12px;font-weight:800;box-shadow:0 1px 2px #0f172a08}
+.admin-subpage-back [data-lucide]{width:16px;height:16px}
+.admin-subpage-title{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:-.035em;color:#172033}
+.admin-subpage-title [data-lucide]{width:22px;height:22px;color:#0f766e;stroke-width:1.8}
+.admin-subpage-card{padding:22px;border:1px solid #e5eaf0;border-radius:19px;background:#fff;box-shadow:0 8px 30px #0f172a08}
+.admin-dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.admin-menu-card{min-height:92px;padding:18px;border-radius:16px;border-color:#e5eaf0;box-shadow:0 2px 8px #0f172a06}
+.admin-menu-card-main{gap:13px}
+.admin-menu-icon{width:44px;height:44px;border-radius:13px;background:#eef8f6;color:#0f766e;display:grid;place-items:center;flex:0 0 44px}
+.admin-menu-icon [data-lucide]{width:21px;height:21px;stroke-width:1.75}
+.admin-menu-name{font-size:14px;letter-spacing:-.02em}
+.admin-menu-desc{font-size:11px;line-height:1.65;color:#718096}
+.admin-menu-card .admin-menu-arrow{font-size:0}
+.admin-menu-card .admin-menu-arrow:after{content:"";display:block;width:8px;height:8px;border-top:1.7px solid #94a3b8;border-right:1.7px solid #94a3b8;transform:rotate(45deg)}
+.admin-dashboard-heading{display:flex;align-items:center;gap:9px;margin:24px 0 10px;color:#64748b;font-size:10px;font-weight:900;letter-spacing:.12em}
+.admin-dashboard-heading:after{content:"";height:1px;flex:1;background:#e8edf2}
+.admin-subpage-intro{padding:13px 15px;border:1px solid #d7eeea;border-radius:12px;background:#f2faf8;color:#456a65;font-size:12px}
+.admin-section-title{display:block;margin:17px 0 7px;color:#475569;font-size:12px}
+.admin-subpage-card .auth-input,.admin-subpage-card input,.admin-subpage-card select,.admin-subpage-card textarea{min-height:43px;border:1px solid #dce3eb;border-radius:10px;padding:10px 12px;color:#172033;font-size:13px;box-shadow:none}
+.admin-subpage-card input:focus,.admin-subpage-card select:focus,.admin-subpage-card textarea:focus,.admin-place-form input:focus,.admin-place-form select:focus,.admin-place-form textarea:focus{border-color:#5aa99f;box-shadow:0 0 0 3px #0f766e14;outline:none}
+.admin-subpage-card .auth-btn,.admin-place-actions .auth-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:11px;font-size:13px;font-weight:800;box-shadow:none}
+.admin-subpage-card .auth-btn [data-lucide],.admin-place-actions [data-lucide]{width:16px;height:16px}
+.admin-secondary-btn{background:#f1f5f9!important;color:#475569!important;border:1px solid #e2e8f0!important}
+.admin-editor-heading{display:flex;align-items:center;gap:9px;margin:2px 0 10px;font-size:14px;color:#1e293b}
+.admin-editor-heading [data-lucide]{width:18px;height:18px;color:#0f766e;stroke-width:1.8}
+.admin-subpage-card hr{border-top:1px solid #edf1f5!important;margin:23px 0!important}
+.admin-place-layout{grid-template-columns:220px minmax(0,1fr);gap:14px;margin-top:17px;align-items:start}
+.admin-place-folder-panel,.admin-place-list-panel{padding:14px;border:1px solid #e6ebf1;border-radius:15px;background:#fff}
+.admin-place-folder-panel{position:sticky;top:72px}
+.admin-folder-head strong,.admin-list-head strong{font-size:13px;color:#1e293b}
+.admin-folder-note{font-size:10px;line-height:1.7;color:#94a3b8}
+.admin-folder-main{min-height:36px;padding:8px 9px;border-radius:9px;font-size:12px}
+.admin-folder-main.active{background:#eaf6f3;color:#0f766e}
+.admin-place-search input{height:43px!important;border-color:#dce3eb!important;border-radius:10px!important;padding-left:13px!important;font-size:12px!important}
+.admin-place-search button,.admin-list-head button{min-height:38px;border:1px solid #e2e8f0!important;border-radius:9px!important;background:#fff!important;color:#64748b!important;font-weight:800}
+.admin-place-control-group{margin:12px 0;padding:14px;border:1px solid #e8edf2;border-radius:13px;background:#f9fbfc}
+.admin-place-selection-tools{background:#f1f8f7;border-color:#d5ebe7}
+.admin-place-control-heading{gap:9px}
+.admin-place-control-heading strong{font-size:12px;color:#334155}
+.admin-place-control-heading [data-lucide]{width:17px;height:17px}
+.admin-place-control select{height:42px;border-radius:9px;font-size:12px}
+.admin-place-help{font-size:11px;color:#64748b;line-height:1.65}
+.admin-place-row{padding:12px;border-color:#e8edf2;border-radius:12px;margin-bottom:8px;gap:10px}
+.admin-place-row .name{font-size:13px;color:#1e293b}
+.admin-place-row .name small{font-size:10px;color:#8491a2}
+.admin-place-row button{min-height:34px;border-radius:9px;font-size:11px;font-weight:800}
+.admin-place-edit{background:#edf7f5;color:#0f766e;border:1px solid #d5ebe7!important}
+.admin-place-delete{background:#fff5f5;color:#c24141;border:1px solid #f5dddd!important}
+.admin-place-form{width:min(820px,calc(100vw - 28px));max-height:92vh;padding:22px;border:1px solid #e3e9ef;border-radius:20px;background:#f8fafc;box-shadow:0 24px 80px #0f172a40}
+.admin-place-form>label{margin:14px 0 6px;color:#475569;font-size:11px}
+.admin-place-form input,.admin-place-form select,.admin-place-form textarea{min-height:42px;border:1px solid #dce3eb;border-radius:10px;padding:10px 12px;font-size:13px}
+.admin-place-form textarea{min-height:84px}
+.admin-coordinate-note,.admin-place-upload{color:#8491a2;font-size:10px;line-height:1.7}
+.admin-place-actions{position:sticky;bottom:-22px;margin:20px -22px -22px;padding:13px 22px calc(13px + env(safe-area-inset-bottom));background:#f8fafcf2;border-top:1px solid #e7edf2;backdrop-filter:blur(10px)}
+.place-live-preview{margin-top:20px;padding:14px;border:1px solid #dce8e7;border-radius:15px;background:linear-gradient(145deg,#f7fbfa,#f8fafc)}
+.place-live-preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px;color:#334155;font-size:12px;font-weight:900}
+.place-live-preview-head>span{display:flex;align-items:center;gap:7px}.place-live-preview-head [data-lucide]{width:16px;height:16px;color:#0f766e}
+.place-live-preview-head small{font-size:10px;color:#94a3b8;font-weight:500}
+.place-preview-card{display:flex;align-items:flex-start;gap:12px;padding:14px;border:1px solid #e5eaf0;border-radius:13px;background:#fff;box-shadow:0 3px 12px #0f172a08}
+.place-preview-pin{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;color:#fff;background:#0f766e;border-radius:9px;box-shadow:0 2px 5px #0f172a18}
+.place-preview-pin [data-lucide]{width:20px;height:20px;stroke-width:1.8}
+.place-preview-copy{min-width:0;flex:1}.place-preview-kicker{font-size:9px;font-weight:900;letter-spacing:.08em;color:#0f766e}
+.place-preview-copy h4{margin:3px 0 4px;color:#172033;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.place-preview-copy p{margin:0;color:#64748b;font-size:11px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.place-preview-copy .place-preview-description{margin-top:6px;color:#8491a2}
+.place-preview-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}.place-preview-tags span{padding:4px 7px;border-radius:99px;background:#f1f5f9;color:#64748b;font-size:9px;font-weight:700}
+.place-preview-image{width:82px;height:82px;flex:0 0 82px;object-fit:cover;border-radius:10px;background:#f1f5f9;border:1px solid #e5eaf0}
+.place-preview-map-label{display:flex;justify-content:space-between;gap:10px;margin-top:9px;padding:9px 11px;border-radius:9px;background:#fff;color:#94a3b8;font-size:10px}.place-preview-map-label strong{color:#475569;font-size:11px}
+.app-about-preview-label{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:900;color:#64748b}.app-about-preview-label [data-lucide]{width:14px;height:14px;color:#0f766e}
+.stepper-vertical strong{border-radius:13px;color:#172033}.delay-arrow{border-radius:10px;background:#f1f5f9}
+.admin-schedule-row{padding:12px;border-radius:12px;border-color:#e7edf2}
+.admin-schedule-row .name{font-size:13px}.admin-schedule-edit,.admin-schedule-delete{padding:8px 11px!important;border-radius:9px!important;font-weight:800}
+.admin-schedule-form{padding:14px;border:1px solid #e5eaf0;border-radius:13px;background:#f8fafc}
+
+/* v1.7.3：スケジュール編集をその場で開くモーダル */
+.admin-schedule-modal-backdrop{display:none;position:fixed;inset:0;z-index:3800;background:rgba(15,23,42,.48);backdrop-filter:blur(3px)}
+.admin-schedule-modal-backdrop.show{display:block}
+#admin-schedule-form.admin-schedule-form{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3801;width:min(520px,calc(100vw - 28px));max-height:min(88vh,760px);overflow:auto;margin:0;padding:20px;border:1px solid #e5eaf0;border-radius:20px;background:#fff;box-shadow:0 24px 80px rgba(15,23,42,.24)}
+#admin-schedule-form.admin-schedule-form.show{display:block;animation:scheduleModalIn .18s ease-out}
+.admin-schedule-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid #edf1f5}
+.admin-schedule-modal-kicker{font-size:9px;letter-spacing:.12em;font-weight:900;color:#0f766e}
+.admin-schedule-modal-head h3{margin:3px 0 0;font-size:18px;color:#172033}
+.admin-schedule-modal-close{width:36px;height:36px;display:grid;place-items:center;border:1px solid #e5eaf0;border-radius:11px;background:#f8fafc;color:#475569}
+.admin-schedule-modal-close [data-lucide]{width:18px;height:18px}
+#admin-schedule-form.admin-schedule-form label{font-size:12px;color:#475569;margin:12px 0 6px}
+#admin-schedule-form.admin-schedule-form input{min-height:43px;font-size:14px;border-color:#dce4ec;border-radius:10px}
+#admin-schedule-form .admin-schedule-actions{gap:9px;margin-top:18px}
+#admin-schedule-form .admin-schedule-actions button{min-height:44px;border-radius:11px;font-weight:800}
+@keyframes scheduleModalIn{from{opacity:0;transform:translate(-50%,-47%)}to{opacity:1;transform:translate(-50%,-50%)}}
+@media(max-width:520px){#admin-schedule-form.admin-schedule-form{width:calc(100vw - 22px);max-height:88vh;padding:17px;border-radius:17px}.admin-schedule-time-row{gap:8px}}
+.admin-place-form [data-lucide],.admin-subpage [data-lucide]{stroke-width:1.8}
+@media(max-width:700px){
+ .admin-subpage{padding-left:12px;padding-right:12px}.admin-subpage-card{padding:15px;border-radius:15px}.admin-subpage-title{font-size:17px}.admin-dashboard{grid-template-columns:1fr}.admin-menu-card{min-height:82px;padding:14px}.admin-place-layout{grid-template-columns:1fr}.admin-place-folder-panel{position:static;max-height:220px}.admin-place-form{padding:15px}.admin-place-actions{bottom:-15px;margin:18px -15px -15px;padding:11px 15px calc(11px + env(safe-area-inset-bottom))}.place-preview-image{width:68px;height:68px;flex-basis:68px}
+}
+@media(max-width:390px){.place-live-preview-head{align-items:flex-start;flex-direction:column;gap:3px}.place-preview-card{gap:9px;padding:10px}.place-preview-pin{width:36px;height:36px;flex-basis:36px}.place-preview-image{width:56px;height:56px;flex-basis:56px}}
+
+.admin-account-summary{display:flex;align-items:center;gap:11px;padding:14px 16px;border:1px solid #dcebe8;border-radius:14px;background:#f3faf8;color:#466b66;font-size:12px;line-height:1.65;margin:8px 0 18px}
+.admin-account-summary [data-lucide]{width:22px;height:22px;flex:0 0 22px;color:#0f766e;stroke-width:1.8}
+.admin-label-choice [data-lucide]{width:15px;height:15px;color:#0f766e;flex:0 0 auto}
+.modal-title h3 [data-lucide]{width:18px;height:18px;vertical-align:-3px;color:#0f766e}
+
+#app-title [data-lucide],h1 [data-lucide],.map-tab [data-lucide],.location-btn [data-lucide],.dance-legend-fixed-notice [data-lucide],.modal-title h3 [data-lucide],.notify-guide-card h4 [data-lucide],.notify-step summary [data-lucide],.search-result [data-lucide]{width:17px;height:17px;vertical-align:-3px;stroke-width:1.8}
+.search-result{display:flex;align-items:center;gap:8px}.search-result [data-lucide]{flex:0 0 16px;color:#0f766e}.search-result small{margin-left:auto}
+.map-tab{display:inline-flex;align-items:center;gap:7px}.location-btn{display:inline-flex;align-items:center;gap:7px}.dance-legend-fixed-notice{display:flex;align-items:center;gap:8px}
+.notify-step summary{display:flex;align-items:center;gap:8px}.notify-step summary:after{margin-left:auto}
+.modal-title h3{display:flex;align-items:center;gap:8px}
 </style>
 </head>
 <body>
 
 <header class="header">
-<button class="icon-btn" onclick="openDrawer()"><i class="fa-solid fa-bars"></i></button>
-<h1>🎆 あつぎ鮎まつり案内</h1>
+<button class="icon-btn" onclick="openDrawer()"><i data-lucide="menu" aria-hidden="true"></i></button>
+<h1><i data-lucide="waves" aria-hidden="true"></i> あつぎ鮎まつり案内</h1>
 <div style="width:40px"></div>
 </header>
 
@@ -272,12 +469,12 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 <section id="map-page" class="page active">
   <div class="map-tools">
     <div class="map-tabs">
-      <button id="map-tab-park" class="map-tab active" onclick="switchMap('park')">🌳 厚木中央公園</button>
-      <button id="map-tab-station" class="map-tab" onclick="switchMap('station')">🚉 本厚木駅周辺</button>
+      <button id="map-tab-park" class="map-tab active" onclick="switchMap('park')"><i data-lucide="trees" aria-hidden="true"></i> 厚木中央公園</button>
+      <button id="map-tab-station" class="map-tab" onclick="switchMap('station')"><i data-lucide="train-front" aria-hidden="true"></i> 本厚木駅周辺</button>
     </div>
   </div>
   <div id="map">
-    <button id="location-btn" class="location-btn" type="button" onclick="toggleMyLocation()" aria-label="現在地を表示">📍 現在地</button>
+    <button id="location-btn" class="location-btn" type="button" onclick="toggleMyLocation()" aria-label="現在地を表示"><i data-lucide="locate-fixed" aria-hidden="true"></i> 現在地</button>
   </div>
   <div id="place-list-resize-handle" class="place-list-resize-handle" role="slider" tabindex="0" aria-label="店舗一覧の表示範囲を上下に調整" aria-orientation="vertical" aria-valuemin="150" aria-valuemax="90" aria-valuenow="42"><span></span></div>
   <div id="place-list" class="map-list"></div>
@@ -285,7 +482,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 
 <section id="schedule-page" class="page">
   <div class="schedule-head">
-    <div class="dance-legend-fixed-notice">🎵 ダンスレジェンドは厚木中央公園で行われています！</div>
+    <div class="dance-legend-fixed-notice"><i data-lucide="music-2" aria-hidden="true"></i> ダンスレジェンドは厚木中央公園で行われています！</div>
     <div id="day-tabs" class="day-tabs"></div>
     <div id="stage-tabs" class="day-tabs stage-tabs" hidden></div>
     <div class="schedule-note">⭐でお気に入り登録。管理者が登録した遅延は、そのイベント自身の開始時間に反映されます。遅延が発生するとスケジュールアイコンに「!」が表示されます。</div>
@@ -295,8 +492,8 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 </main>
 
 <nav class="bottom">
-<button id="nav-map" class="active" onclick="switchPage('map-page')"><i class="fa-solid fa-map-location-dot"></i>マップ</button>
-<button id="nav-schedule" onclick="switchPage('schedule-page')"><span class="nav-icon-wrap"><i class="fa-solid fa-clock"></i><span id="schedule-badge" class="schedule-badge" hidden style="display:none">!</span></span>スケジュール</button>
+<button id="nav-map" class="active" onclick="switchPage('map-page')"><i data-lucide="map-pinned" aria-hidden="true"></i>マップ</button>
+<button id="nav-schedule" onclick="switchPage('schedule-page')"><span class="nav-icon-wrap"><i data-lucide="clock" aria-hidden="true"></i><span id="schedule-badge" class="schedule-badge" hidden style="display:none">!</span></span>スケジュール</button>
 </nav>
 
 <div id="drawer" class="drawer" onclick="if(event.target===this)closeDrawer()">
@@ -307,27 +504,27 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
   </div>
 
   <div class="side-search">
-   <i class="fa-solid fa-magnifying-glass"></i>
+   <i data-lucide="search" aria-hidden="true"></i>
    <input id="menu-search" placeholder="会場・イベントを検索" oninput="searchMenu()">
   </div>
   <div id="menu-search-results"></div>
 
   <div class="side-section">案内</div>
   <button class="side-btn" onclick="closeDrawer();openModal('modal-notice')">
-   <i class="fa-solid fa-bullhorn"></i>お知らせ
+   <i data-lucide="megaphone" aria-hidden="true"></i>お知らせ
   </button>
   <button class="side-btn" onclick="closeDrawer();openModal('modal-notify')">
-   <i class="fa-solid fa-bell"></i>通知設定
+   <i data-lucide="bell" aria-hidden="true"></i>通知設定
   </button>
   <button id="menu-survey-button" class="side-btn" onclick="openSurvey()" hidden>
-   <i class="fa-solid fa-clipboard-question"></i>アンケート
+   <i data-lucide="clipboard-list" aria-hidden="true"></i>アンケート
   </button>
   <div class="side-section">その他</div>
   <button class="side-btn" onclick="closeDrawer();openModal('modal-about')">
-   <i class="fa-solid fa-circle-info"></i>このWebサイトについて
+   <i data-lucide="info" aria-hidden="true"></i>このWebサイトについて
   </button>
   <button class="side-btn" onclick="closeDrawer();openModal('modal-analytics')">
-   <i class="fa-solid fa-chart-line"></i>アクセス解析について
+   <i data-lucide="chart-no-axes-combined" aria-hidden="true"></i>アクセス解析について
   </button>
 
   <div class="side-footer-note">
@@ -336,27 +533,21 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
   </div>
   <div class="side-footer-links">
     <button class="quiet-admin-link" onclick="closeDrawer();openModal('modal-auth')">関係者用ログイン</button>
-    <div>鮎まつり案内 Web　<span id="app-version">v1.6.1</span></div>
+    <div>鮎まつり案内 Web　<span id="app-version">v1.7.3</span></div>
   </div>
  </div>
 </div>
 
 <div id="modal-notify" class="modal" onclick="overlayClose(event,'modal-notify')">
  <div class="modal-card">
-  <div class="modal-title"><h3>🔔 遅延設定</h3><button onclick="closeModal('modal-notify')">×</button></div>
-  <div class="notice">通知を許可すると、お気に入り登録したイベントの開始前や遅延情報をお知らせします。FCMを使用したバックグラウンド通知に対応しています。通知を許可すると、このページを閉じている場合でも通知を受け取れる構成です。</div>
+  <div class="modal-title"><h3><i data-lucide="bell-ring" aria-hidden="true"></i> 遅延設定</h3><button onclick="closeModal('modal-notify')">×</button></div>
+  <div class="notice">通知を許可すると、お気に入り登録したイベントの開始前や遅延情報をお知らせします。下のボタンを1回押すと、通知の許可確認と端末登録を続けて行います。</div>
   <p id="notify-status" style="font-size:13px;color:#6b7280;margin-bottom:8px"></p>
-  <button id="notify-btn" class="auth-btn" onclick="requestNotification()">① 通知を許可する</button>
-  <div id="webpush-status-box" style="margin-top:12px;padding:12px;border:1px solid var(--border);border-radius:12px;background:#f8fafc">
-    <strong style="font-size:13px">② Web Push（FCM）</strong>
-    <p id="webpush-status" style="font-size:12px;line-height:1.6;color:#6b7280;margin:6px 0 8px">「通知を許可する」を押すと、ブラウザ本物の通知許可ダイアログが表示されます。許可後にWeb Pushへ登録します。</p>
-    <button id="webpush-btn" class="auth-btn" style="display:none" onclick="enableWebPush()">Web Pushを有効にする</button>
-    <p style="font-size:11px;line-height:1.6;color:#9ca3af;margin:8px 0 0">※Web Pushは通知の許可後にFCMへ登録します。ブラウザのサイト設定で通知がブロックされている場合は、先にURL左側のサイト情報から「通知」を許可してください。</p>
-  </div>
+  <button id="notify-btn" class="auth-btn" onclick="requestNotification()">通知を許可する</button>
   <div class="notify-guide-card">
-    <h4>📱 通知設定の見本</h4>
+    <h4><i data-lucide="smartphone" aria-hidden="true"></i> 通知設定の見本</h4>
     <details class="notify-step">
-      <summary>🍎 iPhone➤</summary>
+      <summary><i data-lucide="smartphone" aria-hidden="true"></i> iPhone</summary>
       <div class="notify-step-body">
         <p>①「共有」ボタンをタップ
 ②「表示を増やす」を選択
@@ -367,7 +558,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
       </div>
     </details>
     <details class="notify-step">
-      <summary>🤖 android・パソコン等➤</summary>
+      <summary><i data-lucide="monitor-smartphone" aria-hidden="true"></i> Android・パソコン等</summary>
       <div class="notify-step-body">
         <p>①「メニュー」をタップ
 ②「通知設定」をタップ
@@ -400,7 +591,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 
 <div id="modal-analytics" class="modal" onclick="overlayClose(event,'modal-analytics')">
  <div class="modal-card">
-  <div class="modal-title"><h3>📊 アクセス解析について</h3><button onclick="closeModal('modal-analytics')">×</button></div>
+  <div class="modal-title"><h3><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i> アクセス解析について</h3><button onclick="closeModal('modal-analytics')">×</button></div>
   <div id="analytics-consent-text-settings" class="ga-consent-note"></div>
   <a href="https://support.google.com/analytics/answer/9019185?hl=ja" target="_blank" rel="noopener" style="display:block;margin-top:10px;font-size:12px">Google アナリティクスのプライバシー管理（公式）→</a>
   <p id="analytics-consent-status" style="font-size:11px;color:#6b7280;line-height:1.6;margin-top:9px"></p>
@@ -413,7 +604,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 
 <div id="modal-ga-consent" class="modal">
  <div class="modal-card">
-  <div class="modal-title"><h3>📊 アクセス解析について</h3></div>
+  <div class="modal-title"><h3><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i> アクセス解析について</h3></div>
   <div id="analytics-consent-text-initial" class="ga-consent-note"></div>
   <a href="https://support.google.com/analytics/answer/9019185?hl=ja" target="_blank" rel="noopener" style="display:block;margin-top:10px;font-size:12px">Google アナリティクスのプライバシー管理（公式）→</a>
   <div class="ga-consent-actions">
@@ -425,13 +616,13 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 
 <div id="modal-welcome" class="modal">
  <div class="modal-card">
-  <div class="modal-title"><h3>🎆 鮎まつり案内へようこそ！</h3><button onclick="closeModal('modal-welcome')">×</button></div>
+  <div class="modal-title"><h3><i data-lucide="sparkles" aria-hidden="true"></i> 鮎まつり案内へようこそ！</h3><button onclick="closeModal('modal-welcome')">×</button></div>
   <div class="notice">厚木中央公園にてDanceLegend（ダンスレジェンド）を開催します！！</div>
   <p style="line-height:1.8;font-size:13px">見たいイベントを⭐お気に入り登録すると、開始時間の10分前にウェブ内でリマインドします。また、開始時刻の変更・遅延情報もお知らせします。ぜひ通知権限を許可して、快適に鮎まつりをお楽しみください！</p>
   <div class="notify-guide-card" style="margin-top:10px">
-    <h4>📱 通知を受け取るには</h4>
+    <h4><i data-lucide="smartphone" aria-hidden="true"></i> 通知を受け取るには</h4>
     <details class="notify-step">
-      <summary>🍎 iPhone➤</summary>
+      <summary><i data-lucide="smartphone" aria-hidden="true"></i> iPhone</summary>
       <div class="notify-step-body">
         <p>①「共有」ボタンをタップ
 ②「表示を増やす」を選択
@@ -442,7 +633,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
       </div>
     </details>
     <details class="notify-step">
-      <summary>🤖 android・パソコン等➤</summary>
+      <summary><i data-lucide="monitor-smartphone" aria-hidden="true"></i> Android・パソコン等</summary>
       <div class="notify-step-body">
         <p>①「メニュー」をタップ
 ②「通知設定」をタップ
@@ -462,7 +653,7 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 
 <div id="modal-notice" class="modal" onclick="overlayClose(event,'modal-notice')">
  <div class="modal-card">
-  <div class="modal-title"><h3>📢 お知らせ</h3><button onclick="closeModal('modal-notice')">×</button></div>
+  <div class="modal-title"><h3><i data-lucide="megaphone" aria-hidden="true"></i> お知らせ</h3><button onclick="closeModal('modal-notice')">×</button></div>
   <div id="notice-main-box" class="notice">
    <strong id="notice-title" style="white-space:pre-wrap"></strong>
    <div id="notice-body" style="white-space:pre-wrap;margin-top:5px"></div>
@@ -473,22 +664,22 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 
 <div id="modal-about" class="modal" onclick="overlayClose(event,'modal-about')">
  <div class="modal-card">
-  <div class="modal-title"><h3>ℹ️ Webサイトについて</h3><button onclick="closeModal('modal-about')">×</button></div>
+  <div class="modal-title"><h3><i data-lucide="info" aria-hidden="true"></i> Webサイトについて</h3><button onclick="closeModal('modal-about')">×</button></div>
   <div id="app-about-text" style="line-height:1.8;font-size:14px;white-space:pre-wrap">このWebサイトでは、あつぎ鮎まつりの会場・イベント情報を確認できます。</div>
  </div>
 </div>
 
 <div id="modal-auth" class="modal" onclick="overlayClose(event,'modal-auth')">
  <div class="modal-card">
-  <div class="modal-title"><h3>🛠️ 関係者ログイン</h3><button onclick="closeModal('modal-auth')">×</button></div>
+  <div class="modal-title"><h3><i data-lucide="shield-check" aria-hidden="true"></i> 関係者ログイン</h3><button onclick="closeModal('modal-auth')">×</button></div>
   <p style="font-size:11px;color:#6b7280;margin:-5px 0 8px">この画面は管理者用です。管理者として登録されたGoogleアカウントでログインしてください。</p>
   <div id="auth-login">
    <div class="manager-login-note">
-    👤 管理者として登録されたGoogleアカウントでログインしてください。<br>
+    <i data-lucide="user-round" aria-hidden="true"></i> 管理者として登録されたGoogleアカウントでログインしてください。<br>
     登録されていないアカウントでは管理画面を利用できません。
    </div>
    <button id="google-manager-login" class="manager-login-btn" type="button" onclick="loginWithGoogle()">
-    <i class="fa-brands fa-google" aria-hidden="true"></i> Googleアカウントでログイン
+    <i data-lucide="user-round" aria-hidden="true"></i> Googleアカウントでログイン
    </button>
    <p id="auth-error" role="alert" style="color:#b91c1c;font-size:12px;line-height:1.6;margin-top:10px"></p>
   </div>
@@ -496,31 +687,31 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
    <p id="user-name" style="font-weight:800"></p>
    <p id="admin-status" style="font-size:12px;color:#6b7280;margin:5px 0 10px"></p>
    <div id="admin-controls" class="admin-box" style="display:none">
-    <h4 style="font-size:16px">🛠️ 管理者メニュー</h4>
-    <div class="admin-account-summary">管理者用の設定画面です。変更したい項目を選択してください。各設定画面から、このメニューに戻ることができます。</div>
+    <h4 class="admin-editor-heading"><i data-lucide="layout-dashboard" aria-hidden="true"></i> 管理者メニュー</h4>
+    <div class="admin-account-summary"><i data-lucide="shield-check" aria-hidden="true"></i><span>管理者メニュー<br>変更したい項目を選択してください。各設定画面から、ここに戻ることができます。</span></div>
     <div class="admin-dashboard-heading">イベント運営</div>
     <div class="admin-dashboard">
       <button type="button" class="admin-menu-card" onclick="openAdminPage('notification')">
-       <span class="admin-menu-card-main"><span class="admin-menu-icon"><i class="fa-solid fa-bell"></i></span><span class="admin-menu-copy"><span class="admin-menu-name">遅延設定</span><span class="admin-menu-desc">イベントの遅延時間を変更し、利用者へ配信します。</span></span></span><span class="admin-menu-arrow">➜</span>
+       <span class="admin-menu-card-main"><span class="admin-menu-icon"><i data-lucide="bell" aria-hidden="true"></i></span><span class="admin-menu-copy"><span class="admin-menu-name">遅延設定</span><span class="admin-menu-desc">イベントの遅延時間を変更し、利用者へ配信します。</span></span></span><span class="admin-menu-arrow">➜</span>
       </button>
       <button type="button" class="admin-menu-card" onclick="openAdminPage('schedule')">
-       <span class="admin-menu-card-main"><span class="admin-menu-icon"><i class="fa-regular fa-calendar-days"></i></span><span class="admin-menu-copy"><span class="admin-menu-name">スケジュール管理</span><span class="admin-menu-desc">開催日ごとのイベントを追加・編集・削除します。</span></span></span><span class="admin-menu-arrow">➜</span>
+       <span class="admin-menu-card-main"><span class="admin-menu-icon"><i data-lucide="calendar-days" aria-hidden="true"></i></span><span class="admin-menu-copy"><span class="admin-menu-name">スケジュール管理</span><span class="admin-menu-desc">開催日ごとのイベントを追加・編集・削除します。</span></span></span><span class="admin-menu-arrow">➜</span>
       </button>
     </div>
     <div class="admin-dashboard-heading">会場・Webサイト管理</div>
     <div class="admin-dashboard">
       <button type="button" class="admin-menu-card" onclick="openAdminPage('places')">
-       <span class="admin-menu-card-main"><span class="admin-menu-icon"><i class="fa-solid fa-store"></i></span><span class="admin-menu-copy"><span class="admin-menu-name">店舗・施設設定</span><span class="admin-menu-desc">店舗情報、地図上のピン、管理フォルダを管理します。</span></span></span><span class="admin-menu-arrow">➜</span>
+       <span class="admin-menu-card-main"><span class="admin-menu-icon"><i data-lucide="store" aria-hidden="true"></i></span><span class="admin-menu-copy"><span class="admin-menu-name">店舗・施設設定</span><span class="admin-menu-desc">店舗情報、地図上のピン、管理フォルダを管理します。</span></span></span><span class="admin-menu-arrow">➜</span>
       </button>
       <button type="button" class="admin-menu-card" onclick="openAdminPage('appinfo')">
-       <span class="admin-menu-card-main"><span class="admin-menu-icon"><i class="fa-solid fa-circle-info"></i></span><span class="admin-menu-copy"><span class="admin-menu-name">Webサイト情報</span><span class="admin-menu-desc">利用者に表示するWebサイトの説明を編集します。</span></span></span><span class="admin-menu-arrow">➜</span>
+       <span class="admin-menu-card-main"><span class="admin-menu-icon"><i data-lucide="info" aria-hidden="true"></i></span><span class="admin-menu-copy"><span class="admin-menu-name">Webサイト情報</span><span class="admin-menu-desc">利用者に表示するWebサイトの説明を編集します。</span></span></span><span class="admin-menu-arrow">➜</span>
       </button>
     </div>
    </div>
 
    <div id="admin-page-notification" class="admin-subpage">
     <div class="admin-subpage-inner">
-      <div class="admin-subpage-header"><button type="button" class="admin-subpage-back" onclick="closeAdminPage()">← 戻る</button><div class="admin-subpage-title">🔔 遅延設定</div></div>
+      <div class="admin-subpage-header"><button type="button" class="admin-subpage-back" onclick="closeAdminPage()"><i data-lucide="arrow-left" aria-hidden="true"></i> 戻る</button><div class="admin-subpage-title"><i data-lucide="bell-ring" aria-hidden="true"></i> 遅延設定</div></div>
       <div class="admin-subpage-card">
         <p class="admin-subpage-intro">開催日とイベントを選び、遅延時間を設定します。保存すると、対象イベントの開始時刻と利用者への通知に反映されます。</p>
         <label class="admin-section-title" for="admin-day">① 開催日</label>
@@ -532,8 +723,8 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
           <strong id="delay-value">0分</strong>
           <button type="button" class="delay-arrow" onclick="changeDelay(-1)" aria-label="1分減らす">▼</button>
         </div>
-        <button class="auth-btn" onclick="saveDelay()">📢 遅延を保存して配信</button>
-        <button class="auth-btn" style="background:#f3f4f6;color:#374151" onclick="setDelay(0)">↺ 0分に戻す</button>
+        <button class="auth-btn" onclick="saveDelay()"><i data-lucide="send" aria-hidden="true"></i> 遅延を保存して配信</button>
+        <button class="auth-btn admin-secondary-btn" onclick="setDelay(0)"><i data-lucide="rotate-ccw" aria-hidden="true"></i> 0分に戻す</button>
         <p style="font-size:11px;color:#6b7280;margin-top:8px">0〜120分。▲▼を1分ずつ変更できます。設定したイベント自身だけに反映します。</p>
       </div>
     </div>
@@ -541,13 +732,13 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 
    <div id="admin-page-places" class="admin-subpage">
     <div class="admin-subpage-inner">
-      <div class="admin-subpage-header"><button type="button" class="admin-subpage-back" onclick="closeAdminPage()">← 戻る</button><div class="admin-subpage-title">🏪 店舗・施設設定</div></div>
+      <div class="admin-subpage-header"><button type="button" class="admin-subpage-back" onclick="closeAdminPage()"><i data-lucide="arrow-left" aria-hidden="true"></i> 戻る</button><div class="admin-subpage-title"><i data-lucide="store" aria-hidden="true"></i> 店舗・施設管理</div></div>
       <div class="admin-subpage-card">
         <p class="admin-migrate-note">店舗情報はFirebaseから読み込みます。ここから追加・編集・削除できます。</p>
-        <button class="auth-btn" style="margin-top:7px" onclick="openPlaceEditor()">＋ 新しい店舗・施設を追加</button>
+        <button class="auth-btn admin-primary-action" style="margin-top:7px" onclick="openPlaceEditor()"><i data-lucide="plus" aria-hidden="true"></i> 店舗・施設を追加</button>
         <div class="admin-place-layout">
           <div class="admin-place-folder-panel">
-            <div class="admin-folder-head"><strong>📁 管理フォルダ</strong><button type="button" class="admin-folder-add" onclick="createAdminPlaceFolder()">＋</button></div>
+            <div class="admin-folder-head"><strong><i data-lucide="folder" aria-hidden="true"></i> 管理フォルダ</strong><button type="button" class="admin-folder-add" onclick="createAdminPlaceFolder()" aria-label="フォルダを追加" title="フォルダを追加"><i data-lucide="folder-plus" aria-hidden="true"></i></button></div>
             <div class="admin-folder-note">ここでの分類は管理画面だけに反映されます。フォルダの中にフォルダも作れます。</div>
             <div id="admin-place-folder-tree" class="admin-folder-tree"></div>
           </div>
@@ -557,17 +748,30 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
               <input id="admin-place-search" type="search" placeholder="店舗名・設置名・検索キーワードで検索" aria-label="店舗・施設を検索" oninput="changeAdminPlaceSearch(this.value)" style="flex:1;border:1px solid var(--border);border-radius:9px;padding:9px 10px;background:#fff;outline:none;font-size:12px">
               <button type="button" onclick="clearAdminPlaceSearch()" style="border:1px solid var(--border);background:#f8fafc;color:#4b5563;border-radius:8px;padding:8px 9px;font-size:11px;white-space:nowrap">クリア</button>
             </div>
-            <div class="admin-place-list-tools">
-              <span id="admin-place-selection-count" class="admin-place-selection-count">0件選択中</span>
-              <select id="admin-place-sort" onchange="changeAdminPlaceSort(this.value)" aria-label="店舗の表示順">
-                <option value="name">あいうえお順</option>
-                <option value="placement">店舗設置名順</option>
-              </select>
-              <select id="admin-place-move-folder" aria-label="移動先フォルダ"></select>
-              <button type="button" onclick="selectAllAdminPlaces()">すべて選択</button>
-              <button type="button" onclick="clearAdminPlaceSelection()">選択解除</button>
-              <button type="button" class="move" onclick="moveSelectedAdminPlaces()">選択した店舗を移動</button>
-            </div>
+            <section class="admin-place-control-group" aria-label="表示条件">
+              <div class="admin-place-control-heading"><i data-lucide="sliders-horizontal" aria-hidden="true"></i><strong>表示条件</strong><span>一覧を絞り込む・並べ替える</span></div>
+              <div class="admin-place-filter-grid">
+                <label class="admin-place-control"><span>表示する種類</span>
+                  <select id="admin-place-kind-filter" onchange="changeAdminPlaceKindFilter(this.value)" aria-label="表示する種類"><option value="all">店舗・施設すべて</option><option value="shop">店舗のみ</option><option value="facility">施設のみ</option></select>
+                </label>
+                <label class="admin-place-control"><span>並び順</span>
+                  <select id="admin-place-sort" onchange="changeAdminPlaceSort(this.value)" aria-label="並び順"><option value="name">名前順（あいうえお）</option><option value="placement">店舗設置名順（A-1など）</option></select>
+                </label>
+              </div>
+            </section>
+            <section class="admin-place-control-group admin-place-selection-tools" aria-label="店舗の選択とフォルダ移動">
+              <div class="admin-place-control-heading"><i data-lucide="folder-input" aria-hidden="true"></i><strong>フォルダへ移動</strong><span id="admin-place-selection-count" class="admin-place-selection-count">0件選択中</span></div>
+              <p class="admin-place-help">移動したい店舗・施設にチェックを入れ、移動先を選んでください。</p>
+              <div class="admin-place-move-row">
+                <label class="admin-place-control admin-place-move-select"><span>移動先フォルダ</span><select id="admin-place-move-folder" aria-label="移動先フォルダ"></select></label>
+                <button type="button" class="move" onclick="moveSelectedAdminPlaces()"><i data-lucide="folder-symlink" aria-hidden="true"></i> 選択した項目を移動</button>
+              </div>
+              <div class="admin-place-selection-actions">
+                <button type="button" onclick="selectAllAdminPlaces()"><i data-lucide="list-checks" aria-hidden="true"></i> 表示中をすべて選択</button>
+                <button type="button" onclick="clearAdminPlaceSelection()"><i data-lucide="x-circle" aria-hidden="true"></i> 選択を解除</button>
+              </div>
+            </section>
+            <div class="admin-place-list-summary"><span id="admin-place-visible-count">0件表示</span><span>チェックした項目だけが移動対象になります</span></div>
             <div id="admin-place-list" class="admin-place-list"></div>
           </div>
         </div>
@@ -591,8 +795,8 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
           </div>
           <label>マップ上の表示</label>
           <div class="admin-label-options">
-            <label class="admin-label-choice"><input type="radio" name="place-label-mode" value="icon" checked onchange="togglePlaceMapLabelInput()"> 📍 アイコン</label>
-            <label class="admin-label-choice"><input type="radio" name="place-label-mode" value="name" onchange="togglePlaceMapLabelInput()"> 🏪 店舗名</label>
+            <label class="admin-label-choice"><input type="radio" name="place-label-mode" value="icon" checked onchange="togglePlaceMapLabelInput()"><i data-lucide="map-pin" aria-hidden="true"></i> アイコン</label>
+            <label class="admin-label-choice"><input type="radio" name="place-label-mode" value="name" onchange="togglePlaceMapLabelInput()"><i data-lucide="store" aria-hidden="true"></i> 店舗名</label>
           </div>
           <div id="place-map-label-field" style="display:none">
             <label>マップ表示名</label><input id="place-map-label" placeholder="例：焼きそば、厚木店">
@@ -608,13 +812,22 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
             <div><label id="coord-b-label">Y座標</label><input id="place-coord-b" inputmode="decimal" placeholder="例：380"></div>
           </div>
           <div class="admin-coordinate-note">座標は手入力できます。地図をタップすると、その座標が入力欄にも反映されます。</div>
-          <label class="admin-label-choice" style="margin-top:8px"><input id="place-picker-show-existing" type="checkbox" onchange="togglePlacePickerExistingPins()"> 📍 すでに登録されているピンを表示</label>
+          <label class="admin-label-choice" style="margin-top:8px"><input id="place-picker-show-existing" type="checkbox" onchange="togglePlacePickerExistingPins()"><i data-lucide="map-pinned" aria-hidden="true"></i> すでに登録されているピンを表示</label>
           <div class="admin-coordinate-note">ONにすると、現在選んでいるマップの登録済み店舗・施設を座標決め用の地図に表示します。編集中のピンは除外します。</div>
           <div id="place-picker-map" class="admin-place-map-picker"></div>
           <div id="place-location-text" class="admin-place-location">地図をタップして位置を指定してください。</div>
           <label>画像ファイル名</label><input id="place-image-name" placeholder="例：yakisoba.jpg">
           <div class="admin-place-upload">GitHubのリポジトリの <code>images/stores/</code> に画像を置き、ここには<strong>画像のファイル名と拡張子だけ</strong>入力します。例：<code>yakisoba.jpg</code>。</div>
-          <div class="admin-place-actions"><button class="auth-btn" onclick="savePlaceFromAdmin()">💾 保存</button><button class="auth-btn" style="background:#f3f4f6;color:#374151" onclick="closePlaceEditor()">キャンセル</button></div>
+          <section class="place-live-preview" aria-live="polite">
+            <div class="place-live-preview-head"><span><i data-lucide="eye" aria-hidden="true"></i> 公開画面プレビュー</span><small>入力内容がすぐ反映されます</small></div>
+            <article class="place-preview-card">
+              <div id="place-preview-pin" class="place-preview-pin"><i id="place-preview-icon" data-lucide="store" aria-hidden="true"></i></div>
+              <div class="place-preview-copy"><div class="place-preview-kicker" id="place-preview-kind">店舗</div><h4 id="place-preview-name">店舗・施設名</h4><p id="place-preview-detail">短い説明がここに表示されます</p><p id="place-preview-description" class="place-preview-description">詳細説明がここに表示されます</p><div id="place-preview-tags" class="place-preview-tags"><span>中央公園</span><span>画像なし</span></div></div>
+              <img id="place-preview-image" class="place-preview-image" alt="登録画像のプレビュー" hidden>
+            </article>
+            <div class="place-preview-map-label"><span>マップ表示</span><strong id="place-preview-map-label">アイコン表示</strong></div>
+          </section>
+          <div class="admin-place-actions"><button class="auth-btn admin-save-btn" onclick="savePlaceFromAdmin()"><i data-lucide="save" aria-hidden="true"></i> 保存する</button><button class="auth-btn admin-secondary-btn" onclick="closePlaceEditor()"><i data-lucide="x" aria-hidden="true"></i> キャンセル</button></div>
         </div>
       </div>
     </div>
@@ -622,9 +835,9 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 
    <div id="admin-page-appinfo" class="admin-subpage">
     <div class="admin-subpage-inner">
-      <div class="admin-subpage-header"><button type="button" class="admin-subpage-back" onclick="closeAdminPage()">← 戻る</button><div class="admin-subpage-title">ℹ️ このWebサイトについて</div></div>
+      <div class="admin-subpage-header"><button type="button" class="admin-subpage-back" onclick="closeAdminPage()"><i data-lucide="arrow-left" aria-hidden="true"></i> 戻る</button><div class="admin-subpage-title"><i data-lucide="settings-2" aria-hidden="true"></i> Webサイト情報</div></div>
       <div class="admin-subpage-card app-about-editor">
-        <h4 style="margin-bottom:6px">📢 お知らせ</h4>
+        <h4 class="admin-editor-heading"><i data-lucide="megaphone" aria-hidden="true"></i> お知らせ</h4>
         <p class="admin-migrate-note">メニューの「お知らせ」を開いたときに表示する内容を変更できます。緑色の枠内と、その下の補足文を別々に編集できます。改行もそのまま表示されます。</p>
         <label style="display:block;font-size:11px;font-weight:800;color:#4b5563;margin:8px 0 5px">お知らせの見出し</label>
         <input id="admin-notice-title" class="auth-input" placeholder="例：あつぎ鮎まつり案内 仮版">
@@ -632,27 +845,43 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
         <textarea id="admin-notice-body" placeholder="お知らせの本文を入力してください。"></textarea>
         <label style="display:block;font-size:11px;font-weight:800;color:#4b5563;margin:8px 0 5px">枠の外の補足文</label>
         <textarea id="admin-notice-footer" placeholder="補足文を入力してください。空欄にもできます。"></textarea>
-        <button class="auth-btn" style="margin-top:8px" onclick="saveNoticeText()">💾 お知らせを保存</button>
+        <button class="auth-btn admin-save-btn" style="margin-top:8px" onclick="saveNoticeText()"><i data-lucide="save" aria-hidden="true"></i> お知らせを保存</button>
         <p id="admin-notice-status" style="font-size:11px;color:#6b7280;line-height:1.6;margin-top:8px"></p>
         <hr style="margin:16px 0;border:none;border-top:1px dashed var(--border)">
-        <h4 style="margin-bottom:6px">📝 アンケート</h4>
+        <h4 class="admin-editor-heading"><i data-lucide="clipboard-list" aria-hidden="true"></i> アンケート</h4>
         <p class="admin-migrate-note">メニューに表示するアンケートのリンク先を設定できます。URLを空欄にすると、一般公開メニューの「アンケート」は非表示になります。</p>
         <label style="display:block;font-size:11px;font-weight:800;color:#4b5563;margin:8px 0 5px">アンケートURL</label>
         <input id="admin-survey-url" class="auth-input" type="url" inputmode="url" placeholder="https://example.com/survey">
-        <button class="auth-btn" style="margin-top:8px" onclick="saveSurveyUrl()">💾 アンケートURLを保存</button>
+        <button class="auth-btn admin-save-btn" style="margin-top:8px" onclick="saveSurveyUrl()"><i data-lucide="save" aria-hidden="true"></i> アンケートURLを保存</button>
         <p id="admin-survey-status" style="font-size:11px;color:#6b7280;line-height:1.6;margin-top:8px"></p>
         <hr style="margin:16px 0;border:none;border-top:1px dashed var(--border)">
-        <p class="admin-migrate-note">最初に表示される「このWebサイトについて」と、メニューの説明文をここから変更できます。改行もそのまま表示されます。</p>
-        <label style="display:block;font-size:11px;font-weight:800;color:#4b5563;margin:8px 0 5px">Webサイトについての説明</label>
-        <textarea id="admin-app-about-text" placeholder="このWebサイトはこんなものです！
-できることや目的を簡単に説明してください。"></textarea>
-        <button class="auth-btn" style="margin-top:8px" onclick="saveAppAboutText()">💾 説明を保存</button>
-        <p id="admin-app-about-status" style="font-size:11px;color:#6b7280;line-height:1.6;margin-top:8px"></p>
+        <h4 class="admin-editor-heading"><i data-lucide="info" aria-hidden="true"></i> このWebサイトについて</h4>
+        <p class="admin-migrate-note">文章を編集すると、下の表示例がすぐに更新されます。実際に表示される画面を見ながら調整できます。</p>
+        <label style="display:block;font-size:11px;font-weight:800;color:#4b5563;margin:8px 0 5px" for="admin-app-about-text">表示する文章</label>
+        <textarea id="admin-app-about-text" oninput="renderAppAboutEditorPreview()" placeholder="このWebサイトで確認できる情報や、利用方法を入力してください。"></textarea>
+        <div class="app-about-preview-wrap">
+          <div class="app-about-preview-label"><i data-lucide="eye" aria-hidden="true"></i> メニューから開いたときの表示</div>
+          <div class="app-about-preview-modal">
+            <div class="app-about-preview-head"><span><i data-lucide="info" aria-hidden="true"></i> Webサイトについて</span><span class="app-about-preview-close">×</span></div>
+            <div id="admin-app-about-preview" class="app-about-preview-text">このWebサイトでは、あつぎ鮎まつりの会場・イベント情報を確認できます。</div>
+          </div>
+        </div>
+        <div class="app-about-preview-wrap">
+          <div class="app-about-preview-label"><i data-lucide="sparkles" aria-hidden="true"></i> 初めて開いたときの表示</div>
+          <div class="app-about-preview-modal">
+            <div class="app-about-preview-head"><span><i data-lucide="info" aria-hidden="true"></i> このWebサイトについて</span><span class="app-about-preview-close">×</span></div>
+            <div id="admin-app-about-intro-preview" class="app-about-preview-highlight">このWebサイトでは、あつぎ鮎まつりの会場・イベント情報を確認できます。</div>
+            <p class="app-about-preview-subtext">まずはこのWebサイトでできることをご確認ください。</p>
+            <div class="app-about-preview-next">次へ</div>
+          </div>
+        </div>
+        <button class="auth-btn admin-save-btn" style="margin-top:8px" onclick="saveAppAboutText()"><i data-lucide="save" aria-hidden="true"></i> この文章を保存</button>
+        <p id="admin-app-about-status" style="font-size:11px;color:#6b7280;line-height:1.6;margin-top:8px" aria-live="polite"></p>
         <hr style="margin:16px 0;border:none;border-top:1px dashed var(--border)">
         <label style="display:block;font-size:11px;font-weight:800;color:#4b5563;margin:8px 0 5px">Google アナリティクス同意画面の文面</label>
         <p class="admin-migrate-note">初回に表示する「アクセス解析について」の説明文を変更できます。「同意する」「同意しない」のボタンは固定で表示されます。</p>
         <textarea id="admin-analytics-consent-text" placeholder="Google アナリティクスについての説明を入力してください。"></textarea>
-        <button class="auth-btn" style="margin-top:8px" onclick="saveAnalyticsConsentText()">💾 同意画面の文面を保存</button>
+        <button class="auth-btn admin-save-btn" style="margin-top:8px" onclick="saveAnalyticsConsentText()"><i data-lucide="save" aria-hidden="true"></i> 同意画面の文面を保存</button>
         <p id="admin-analytics-consent-status" style="font-size:11px;color:#6b7280;line-height:1.6;margin-top:8px"></p>
       </div>
     </div>
@@ -660,19 +889,22 @@ button:active, .place-card:active, .search-result:active, .map-tab:active, .day-
 
    <div id="admin-page-schedule" class="admin-subpage">
     <div class="admin-subpage-inner">
-      <div class="admin-subpage-header"><button type="button" class="admin-subpage-back" onclick="closeAdminPage()">← 戻る</button><div class="admin-subpage-title">📅 ダンスレジェンドスケジュール</div></div>
+      <div class="admin-subpage-header"><button type="button" class="admin-subpage-back" onclick="closeAdminPage()"><i data-lucide="arrow-left" aria-hidden="true"></i> 戻る</button><div class="admin-subpage-title"><i data-lucide="calendar-days" aria-hidden="true"></i> スケジュール管理</div></div>
       <div class="admin-subpage-card">
         <p class="admin-migrate-note">スケジュールはFirebaseを正本として管理します。ここから追加・編集・削除できます。</p>
         <select id="admin-schedule-date" class="auth-input" onchange="renderAdminScheduleList()"></select>
         <button class="auth-btn" style="margin-top:7px" onclick="openScheduleEditor()">＋ 新しい予定を追加</button>
         <div id="admin-schedule-list" class="admin-schedule-list"></div>
-        <div id="admin-schedule-form" class="admin-schedule-form">
+        <div id="admin-schedule-modal-backdrop" class="admin-schedule-modal-backdrop" onclick="closeScheduleEditor()"></div>
+        <div id="admin-schedule-form" class="admin-schedule-form" role="dialog" aria-modal="true" aria-labelledby="admin-schedule-modal-title">
+          <div class="admin-schedule-modal-head"><div><span class="admin-schedule-modal-kicker">SCHEDULE EDITOR</span><h3 id="admin-schedule-modal-title">予定を編集</h3></div><button type="button" class="admin-schedule-modal-close" onclick="closeScheduleEditor()" aria-label="閉じる"><i data-lucide="x" aria-hidden="true"></i></button></div>
           <input type="hidden" id="schedule-edit-id">
           <label>開催日</label><input id="schedule-date" class="auth-input" type="date">
           <label>開始・終了時刻</label>
           <div class="admin-schedule-time-row"><input id="schedule-start" class="auth-input" type="time"><input id="schedule-end" class="auth-input" type="time"></div>
           <label>イベント名</label><input id="schedule-name" class="auth-input" placeholder="例：オープニングセレモニー">
-          <div class="admin-schedule-actions"><button class="auth-btn" onclick="saveScheduleFromAdmin()">💾 保存</button><button class="auth-btn" style="background:#f3f4f6;color:#374151" onclick="closeScheduleEditor()">キャンセル</button></div>
+          <label>会場・場所（任意）</label><input id="schedule-venue" class="auth-input" placeholder="例：中央公園 メインステージ">
+          <div class="admin-schedule-actions"><button class="auth-btn admin-save-btn" onclick="saveScheduleFromAdmin()"><i data-lucide="save" aria-hidden="true"></i> 保存する</button><button class="auth-btn" style="background:#f3f4f6;color:#374151" onclick="closeScheduleEditor()">キャンセル</button></div>
         </div>
       </div>
     </div>
@@ -692,6 +924,26 @@ const firebaseConfig = {
   measurementId: "G-7GR4XW690M"
 };
 let firebaseReady = false;
+const LEGACY_ICON_MAP={
+  "fa-tree":"trees","fa-store":"store","fa-utensils":"utensils","fa-music":"music",
+  "fa-person-running":"footprints","fa-circle-info":"info","fa-restroom":"accessibility",
+  "fa-location-dot":"map-pin","fa-camera":"camera","fa-bus":"bus","fa-train":"train-front",
+  "fa-car":"car-front","fa-ticket":"ticket","fa-heart":"heart-pulse","fa-phone":"phone",
+  "fa-map-location-dot":"map-pinned","fa-clock":"clock","fa-magnifying-glass":"search",
+  "fa-bullhorn":"megaphone","fa-bell":"bell","fa-clipboard-question":"clipboard-list",
+  "fa-chart-line":"chart-no-axes-combined","fa-calendar-days":"calendar-days","fa-bars":"menu",
+  "fa-google":"user-round"
+};
+function toLucideName(value){
+  const raw=String(value||"").trim();
+  if(!raw)return "store";
+  if(raw.startsWith("fa-"))return LEGACY_ICON_MAP[raw]||"map-pin";
+  return raw;
+}
+function refreshLucideIcons(root=document){
+  try{if(window.lucide?.createIcons)window.lucide.createIcons({root,attrs:{"stroke-width":1.8}});}catch(e){console.warn("アイコン描画をスキップしました",e);}
+}
+
 // 旧バージョンの匿名Authが残っている端末では、管理者ログインと匿名セッションの
 // signOutが競合しないよう、匿名セッション整理の完了を待ってからログインします。
 // 現行版では一般ユーザーのFirebase Authを使わないため、匿名Auth整理はinitAuth内だけで行います。
@@ -702,6 +954,7 @@ const FCM_VAPID_PUBLIC_KEY = "BBXrn-R_yF_N7wAtd57t42omm8CusCC9PgGu6Y3KOYferTccOq
 let fcmMessaging = null;
 let fcmToken = "";
 let fcmInitialized = false;
+let fcmLastError = null;
 let notificationPrefs = JSON.parse(localStorage.getItem("ayu_notification_prefs") || "{\"tenMin\":true,\"delay\":true}");
 let unreadFavoriteDelay = JSON.parse(localStorage.getItem("ayu_unread_favorite_delay") || "{}");
 let dismissedFavoriteDelay = JSON.parse(localStorage.getItem("ayu_dismissed_favorite_delay") || "{}");
@@ -782,15 +1035,23 @@ let currentAdminPlaceFolderId="";
 let selectedAdminPlaceIds=new Set();
 let adminPlaceSortMode=localStorage.getItem("ayu_admin_place_sort_v1")||"name";
 let adminPlaceSearchQuery="";
+let adminPlaceKindFilter="all";
 
 let adminPlaceFoldersLoaded=false;
 let adminPlaceFoldersLoading=null;
 let adminPlaceFoldersListenerRef=null;
 let adminPlaceFoldersListenerAttached=false;
+function parseAdminPlaceFolders(data){
+  if(!data || typeof data!=="object") return [];
+  // 新形式 { folders: {id: folder} } と旧形式 {id: folder} の両方を読み取る。
+  const source=(data.folders && typeof data.folders==="object")?data.folders:data;
+  return Object.values(source).filter(f=>f&&typeof f==="object"&&f.id&&f.name)
+    .map(f=>({id:String(f.id),name:String(f.name),parentId:String(f.parentId||""),system:!!f.system}));
+}
 function ensureAdminPlaceFoldersLocal(){
   try{
     const raw=JSON.parse(localStorage.getItem(ADMIN_PLACE_FOLDER_KEY)||"{}");
-    if(!adminPlaceFolders.length && Array.isArray(raw.folders)) adminPlaceFolders=raw.folders.filter(f=>f&&f.id&&f.name);
+    if((!adminPlaceFolders.length || (adminPlaceFolders.length===1 && String(adminPlaceFolders[0].id)===ADMIN_UNCLASSIFIED_FOLDER_ID)) && Array.isArray(raw.folders)) adminPlaceFolders=raw.folders.filter(f=>f&&f.id&&f.name);
     if(raw.assignments&&typeof raw.assignments==="object") adminPlaceFolderAssignments={...raw.assignments,...adminPlaceFolderAssignments};
   }catch(e){}
   if(!adminPlaceFolders.some(f=>String(f.id)===ADMIN_UNCLASSIFIED_FOLDER_ID)){
@@ -804,16 +1065,16 @@ function startAdminPlaceFoldersRealtime(){
   adminPlaceFoldersListenerRef.on("value",snap=>{
     const data=snap.val();
     if(!data || typeof data!=="object")return;
-    const remote=Array.isArray(data.folders)?data.folders:Object.values(data.folders||{});
+    const remote=parseAdminPlaceFolders(data);
+    if(!remote.length)return;
     const previousCurrent=currentAdminPlaceFolderId;
-    adminPlaceFolders=remote.filter(f=>f&&f.id&&f.name).map(f=>({id:String(f.id),name:String(f.name),parentId:String(f.parentId||""),system:!!f.system}));
+    adminPlaceFolders=remote;
     ensureAdminPlaceFoldersLocal();
     const validIds=new Set(adminPlaceFolders.map(f=>String(f.id)));
     placeData.forEach(item=>{
       const id=String(item.id);
       const remoteFolderId=String(item.adminFolderId||"");
-      const localFolderId=String(adminPlaceFolderAssignments[id]||"");
-      const folderId=(remoteFolderId&&validIds.has(remoteFolderId))?remoteFolderId:(localFolderId&&validIds.has(localFolderId)?localFolderId:ADMIN_UNCLASSIFIED_FOLDER_ID);
+      const folderId=(remoteFolderId&&validIds.has(remoteFolderId))?remoteFolderId:ADMIN_UNCLASSIFIED_FOLDER_ID;
       adminPlaceFolderAssignments[id]=folderId;
       if(remoteFolderId!==folderId){
         firebase.database().ref(`places/${id}/adminFolderId`).set(folderId).catch(e=>console.error("店舗フォルダ同期失敗:",e));
@@ -850,9 +1111,9 @@ async function loadAdminPlaceFolders(force=false){
     try{
       const snap=await firebase.database().ref("adminPlaceFolders").once("value");
       const data=snap.val();
-      if(data && typeof data==="object"){
-        const remote=Array.isArray(data.folders)?data.folders:Object.values(data.folders||{});
-        adminPlaceFolders=remote.filter(f=>f&&f.id&&f.name).map(f=>({id:String(f.id),name:String(f.name),parentId:String(f.parentId||""),system:!!f.system}));
+      const remote=parseAdminPlaceFolders(data);
+      if(remote.length){
+        adminPlaceFolders=remote;
       }else{
         // v1.5.3以前のlocalStorageにだけ存在するフォルダを、最初の管理者アクセス時にFirebaseへ移行。
         await saveAdminPlaceFolders(true);
@@ -863,8 +1124,7 @@ async function loadAdminPlaceFolders(force=false){
       placeData.forEach(item=>{
         const id=String(item.id);
         const firebaseFolderId=String(item.adminFolderId||"");
-        const localFolderId=String(adminPlaceFolderAssignments[id]||"");
-        const folderId=(firebaseFolderId&&validIds.has(firebaseFolderId))?firebaseFolderId:(localFolderId&&validIds.has(localFolderId)?localFolderId:ADMIN_UNCLASSIFIED_FOLDER_ID);
+        const folderId=(firebaseFolderId&&validIds.has(firebaseFolderId))?firebaseFolderId:ADMIN_UNCLASSIFIED_FOLDER_ID;
         adminPlaceFolderAssignments[id]=folderId;
         if(String(item.adminFolderId||"")!==folderId) updates[`places/${id}/adminFolderId`]=folderId;
         if(!String(item.placementName||"").trim()) item.placementName="0";
@@ -885,14 +1145,19 @@ function saveAdminPlaceFoldersLocal(){
   localStorage.setItem(ADMIN_PLACE_FOLDER_KEY,JSON.stringify({folders:adminPlaceFolders,assignments:adminPlaceFolderAssignments}));
 }
 async function saveAdminPlaceFolders(migrateOnly=false){
+  if(!currentUserIsAdmin || !firebaseReady)throw new Error("管理者ログインまたはFirebase接続を確認してください。");
+  const folders={};
+  adminPlaceFolders.forEach(f=>{folders[String(f.id)]={id:String(f.id),name:String(f.name),parentId:String(f.parentId||""),system:!!f.system};});
+  // 共有の正本はFirebase。端末ローカル保存は表示の補助キャッシュのみ。
+  await firebase.database().ref("adminPlaceFolders").set({folders,updatedAt:firebase.database.ServerValue.TIMESTAMP,updatedBy:firebase.auth().currentUser?.uid||""});
+  adminPlaceFoldersLoaded=true;
   saveAdminPlaceFoldersLocal();
-  if(!currentUserIsAdmin || !firebaseReady)return;
-  const payload={};
-  adminPlaceFolders.forEach(f=>{payload[String(f.id)]={id:String(f.id),name:String(f.name),parentId:String(f.parentId||""),system:!!f.system};});
-  try{
-    await firebase.database().ref("adminPlaceFolders").set(payload);
-    if(!migrateOnly) adminPlaceFoldersLoaded=true;
-  }catch(e){console.error("管理フォルダ保存失敗:",e);}
+  if(!migrateOnly) renderAdminFolderSyncStatus("共有フォルダを保存しました。",true);
+  return true;
+}
+function renderAdminFolderSyncStatus(message,success=false){
+  const el=document.getElementById("admin-place-folder-sync-status");
+  if(el){el.textContent=message;el.style.color=success?"#047857":"#b91c1c";}
 }
 function getAdminPlaceFolderPath(folderId){
   const path=[];let id=folderId;let guard=0;
@@ -914,7 +1179,7 @@ function renderAdminPlaceFolderSelect(selectedId=""){
   const sorted=[...adminPlaceFolders].sort((a,b)=>getAdminPlaceFolderPath(a.id).join("/").localeCompare(getAdminPlaceFolderPath(b.id).join("/"),"ja"));
   el.innerHTML=sorted.map(f=>{
     const depth=Math.max(0,getAdminPlaceFolderPath(f.id).length-1);
-    return `<option value="${escapeHtml(f.id)}" ${String(selectedId)===String(f.id)?"selected":""}>${"　".repeat(depth)}📁 ${escapeHtml(f.name)}</option>`;
+    return `<option value="${escapeHtml(f.id)}" ${String(selectedId)===String(f.id)?"selected":""}>${"　".repeat(depth)}${escapeHtml(f.name)}</option>`;
   }).join("");
 }
 function renderAdminPlaceFolderTree(){
@@ -928,21 +1193,22 @@ function renderAdminPlaceFolderTree(){
       const hasChild=adminPlaceFolders.some(x=>String(x.parentId||"")===String(f.id));
       return `<div>
         <div class="admin-folder-node" style="padding-left:${depth*12}px">
-          <button type="button" class="admin-folder-main ${active?"active":""}" onclick="selectAdminPlaceFolder('${escapeHtml(f.id)}')"><span>📁</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(f.name)}</span><span class="count">${count}</span></button>
-          <button type="button" class="admin-folder-add-child" onclick="event.stopPropagation();createAdminPlaceFolder('${escapeHtml(f.id)}')" title="この中にフォルダを作成">＋</button>
-          ${f.system?"":`<button type="button" class="admin-folder-delete" onclick="event.stopPropagation();deleteAdminPlaceFolder('${escapeHtml(f.id)}')" title="フォルダを削除">×</button>`}
+          <button type="button" class="admin-folder-main ${active?"active":""}" onclick="selectAdminPlaceFolder('${escapeHtml(f.id)}')"><i data-lucide="folder" class="admin-folder-icon" aria-hidden="true"></i><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(f.name)}</span><span class="count">${count}</span></button>
+          <button type="button" class="admin-folder-add-child" onclick="event.stopPropagation();createAdminPlaceFolder('${escapeHtml(f.id)}')" title="この中にフォルダを作成" aria-label="子フォルダを追加"><i data-lucide="folder-plus" aria-hidden="true"></i></button>
+          ${f.system?"":`<button type="button" class="admin-folder-rename" onclick="event.stopPropagation();renameAdminPlaceFolder('${escapeHtml(f.id)}')" title="フォルダ名を変更" aria-label="フォルダ名を変更"><i data-lucide="pencil" aria-hidden="true"></i></button><button type="button" class="admin-folder-delete" onclick="event.stopPropagation();deleteAdminPlaceFolder('${escapeHtml(f.id)}')" title="フォルダを削除" aria-label="フォルダを削除"><i data-lucide="trash-2" aria-hidden="true"></i></button>`}
         </div>${hasChild?node(f.id,depth+1):""}
       </div>`;
     }).join("");
   };
-  el.innerHTML=`<button type="button" class="admin-folder-main ${currentAdminPlaceFolderId===""?"active":""}" onclick="selectAdminPlaceFolder('')"><span>📦</span><span>すべての店舗・施設</span><span class="count">${countAll}</span></button>${node()}`;
+  el.innerHTML=`<button type="button" class="admin-folder-main ${currentAdminPlaceFolderId===""?"active":""}" onclick="selectAdminPlaceFolder('')"><i data-lucide="layers" class="admin-folder-icon" aria-hidden="true"></i><span>すべての店舗・施設</span><span class="count">${countAll}</span></button>${node()}`;
+  refreshLucideIcons(el);
 }
 function renderAdminPlaceMoveFolderSelect(){
   const el=document.getElementById("admin-place-move-folder");if(!el)return;
   const sorted=[...adminPlaceFolders].sort((a,b)=>getAdminPlaceFolderPath(a.id).join("/").localeCompare(getAdminPlaceFolderPath(b.id).join("/"),"ja"));
-  el.innerHTML=sorted.map(f=>{
+  el.innerHTML=`<option value="" selected disabled>移動先フォルダを選択してください</option>`+sorted.map(f=>{
     const depth=Math.max(0,getAdminPlaceFolderPath(f.id).length-1);
-    return `<option value="${escapeHtml(f.id)}">${"　".repeat(depth)}📁 ${escapeHtml(f.name)}</option>`;
+    return `<option value="${escapeHtml(f.id)}">${"　".repeat(depth)}${escapeHtml(f.name)}</option>`;
   }).join("");
 }
 function updateAdminPlaceSelectionCount(){
@@ -966,6 +1232,9 @@ function getFilteredAdminPlaceList(){
   const q=String(adminPlaceSearchQuery||"").trim().toLocaleLowerCase("ja");
   return [...placeData].filter(p=>{
     if(currentAdminPlaceFolderId && String(adminPlaceFolderAssignments[p.id]||"")!==String(currentAdminPlaceFolderId))return false;
+    const isFacility=["info","toilet","stage"].includes(String(p.type||"")) || String(p.pinShape||"")==="circle";
+    if(adminPlaceKindFilter==="shop"&&isFacility)return false;
+    if(adminPlaceKindFilter==="facility"&&!isFacility)return false;
     if(!q)return true;
     const keywords=Array.isArray(p.searchKeywords)?p.searchKeywords.join(" "):String(p.searchKeywords||"");
     const haystack=[p.name,p.mapLabel,p.placementName,p.detail,p.description,keywords].map(v=>String(v??"").toLocaleLowerCase("ja")).join(" ");
@@ -974,6 +1243,11 @@ function getFilteredAdminPlaceList(){
 }
 function changeAdminPlaceSearch(value){
   adminPlaceSearchQuery=String(value||"");
+  selectedAdminPlaceIds.clear();
+  renderAdminPlaceList();
+}
+function changeAdminPlaceKindFilter(value){
+  adminPlaceKindFilter=["shop","facility"].includes(value)?value:"all";
   selectedAdminPlaceIds.clear();
   renderAdminPlaceList();
 }
@@ -1001,21 +1275,30 @@ function changeAdminPlaceSort(mode){
   localStorage.setItem("ayu_admin_place_sort_v1",adminPlaceSortMode);
   renderAdminPlaceList();
 }
-function moveSelectedAdminPlaces(){
+async function moveSelectedAdminPlaces(){
   if(!currentUserIsAdmin)return;
   const ids=[...selectedAdminPlaceIds].filter(id=>placeData.some(p=>String(p.id)===String(id)));
   if(!ids.length){alert("移動する店舗を選択してください。");return;}
   const target=document.getElementById("admin-place-move-folder")?.value||"";
-  const label=target?`「${getAdminPlaceFolderLabel(target)}」`:"「未分類」";
+  if(!target){alert("先に移動先フォルダを選択してください。");return;}
+  const label=`「${getAdminPlaceFolderLabel(target)}」`;
   if(!confirm(`${ids.length}件の店舗・施設を${label}へ移動しますか？`))return;
   const updates={};
   ids.forEach(id=>{
-    const folderId=target||ADMIN_UNCLASSIFIED_FOLDER_ID;
+    const folderId=target;
     adminPlaceFolderAssignments[id]=folderId;
     updates[`places/${id}/adminFolderId`]=folderId;
   });
-  firebase.database().ref().update(updates).catch(e=>console.error("管理フォルダ保存失敗:",e));
-  saveAdminPlaceFolders();
+  try{
+    await firebase.database().ref().update(updates);
+    saveAdminPlaceFoldersLocal();
+    renderAdminFolderSyncStatus("店舗の分類を共有しました。",true);
+  }catch(e){
+    ids.forEach(id=>{const p=placeData.find(x=>String(x.id)===String(id));adminPlaceFolderAssignments[id]=String(p?.adminFolderId||ADMIN_UNCLASSIFIED_FOLDER_ID);});
+    renderAdminFolderSyncStatus("店舗の分類を保存できませんでした。通信・Firebase Rulesを確認してください。");
+    alert("店舗の移動を保存できませんでした。Firebase Rulesと通信状態を確認してください。");
+    return;
+  }
   selectedAdminPlaceIds.clear();
   renderAdminPlaceFolderTree();
   renderAdminPlaceFolderSelect(document.getElementById("place-admin-folder")?.value||"");
@@ -1030,18 +1313,28 @@ function selectAdminPlaceFolder(folderId=""){
   renderAdminPlaceMoveFolderSelect();
   renderAdminPlaceList();
 }
-function createAdminPlaceFolder(parentId=""){
+async function createAdminPlaceFolder(parentId=""){
   if(!currentUserIsAdmin)return;
   const parent=parentId?adminPlaceFolders.find(f=>String(f.id)===String(parentId)):null;
   const name=prompt(parent?`「${parent.name}」の中に作るフォルダ名を入力してください。`:"新しいフォルダ名を入力してください。");
   if(!name||!name.trim())return;
+  if(adminPlaceFolders.some(f=>f.name.trim()===name.trim()&&String(f.parentId||"")===String(parent?.id||""))){alert("同じ場所に同じ名前のフォルダがあります。");return;}
   const folder={id:`folder-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,name:name.trim(),parentId:parent?.id||""};
   adminPlaceFolders.push(folder);
-  saveAdminPlaceFolders();
-  renderAdminPlaceFolderSelect(document.getElementById("place-admin-folder")?.value||"");
-  renderAdminPlaceFolderTree();
+  try{await saveAdminPlaceFolders();renderAdminPlaceFolderSelect(document.getElementById("place-admin-folder")?.value||"");renderAdminPlaceFolderTree();renderAdminPlaceList();}
+  catch(e){adminPlaceFolders=adminPlaceFolders.filter(f=>f.id!==folder.id);renderAdminFolderSyncStatus("フォルダを共有保存できませんでした。通信・Firebase Rulesを確認してください。");alert("フォルダを保存できませんでした。Firebase Rulesと通信状態を確認してください。");}
 }
-function deleteAdminPlaceFolder(id){
+async function renameAdminPlaceFolder(id){
+  if(!currentUserIsAdmin)return;
+  const folder=adminPlaceFolders.find(f=>String(f.id)===String(id));if(!folder||folder.system)return;
+  const name=prompt("新しいフォルダ名を入力してください。",folder.name);
+  if(!name||!name.trim()||name.trim()===folder.name)return;
+  if(adminPlaceFolders.some(f=>String(f.id)!==String(id)&&String(f.parentId||"")===String(folder.parentId||"")&&f.name.trim()===name.trim())){alert("同じ場所に同じ名前のフォルダがあります。");return;}
+  const previous=folder.name;folder.name=name.trim();
+  try{await saveAdminPlaceFolders();renderAdminPlaceFolderTree();renderAdminPlaceList();renderAdminPlaceFolderSelect(document.getElementById("place-admin-folder")?.value||"");}
+  catch(e){folder.name=previous;renderAdminFolderSyncStatus("フォルダ名を共有保存できませんでした。");alert("フォルダ名を保存できませんでした。通信・Firebase Rulesを確認してください。");}
+}
+async function deleteAdminPlaceFolder(id){
   if(!currentUserIsAdmin)return;
   if(String(id)===ADMIN_UNCLASSIFIED_FOLDER_ID){alert("「未分類」フォルダは削除できません。");return;}
   const target=adminPlaceFolders.find(f=>String(f.id)===String(id));if(!target)return;
@@ -1054,6 +1347,8 @@ function deleteAdminPlaceFolder(id){
 
 ${affected.length}件の店舗は未分類に戻ります。よろしいですか？`:`フォルダ「${target.name}」と中のフォルダを削除しますか？`;
   if(!confirm(message))return;
+  const previousFolders=adminPlaceFolders.slice();
+  const previousAssignments={...adminPlaceFolderAssignments};
   adminPlaceFolders=adminPlaceFolders.filter(f=>!removeIds.has(f.id));
   const updates={};
   affected.forEach(p=>{
@@ -1061,9 +1356,16 @@ ${affected.length}件の店舗は未分類に戻ります。よろしいです�
     updates[`places/${p.id}/adminFolderId`]=ADMIN_UNCLASSIFIED_FOLDER_ID;
   });
   if(removeIds.has(currentAdminPlaceFolderId))currentAdminPlaceFolderId="";
-  saveAdminPlaceFolders();
-  if(Object.keys(updates).length)firebase.database().ref().update(updates).catch(e=>console.error("削除後の店舗フォルダ同期失敗:",e));
-  renderAdminPlaceFolderTree();renderAdminPlaceFolderSelect();renderAdminPlaceList();
+  try{
+    await saveAdminPlaceFolders();
+    if(Object.keys(updates).length)await firebase.database().ref().update(updates);
+    renderAdminPlaceFolderTree();renderAdminPlaceFolderSelect();renderAdminPlaceList();
+  }catch(e){
+    adminPlaceFolders=previousFolders;adminPlaceFolderAssignments=previousAssignments;
+    renderAdminFolderSyncStatus("フォルダ削除を共有保存できませんでした。");
+    alert("フォルダの削除を保存できませんでした。変更を元に戻しました。Firebase Rulesと通信状態を確認してください。");
+    renderAdminPlaceFolderTree();renderAdminPlaceList();
+  }
 }
 
 let timeScheduleData = [];
@@ -1240,6 +1542,15 @@ function renderAppAbout(){
   const a=document.getElementById("app-about-text");if(a)a.textContent=text;
   const b=document.getElementById("initial-app-about-text");if(b)b.textContent=text;
   const c=document.getElementById("admin-app-about-text");if(c && document.activeElement!==c)c.value=text;
+  renderAppAboutEditorPreview();
+}
+function renderAppAboutEditorPreview(){
+  const input=document.getElementById("admin-app-about-text");
+  const text=webTerminology(input ? input.value : appAboutText || "このWebサイトでは、あつぎ鮎まつりの会場・イベント情報を確認できます。");
+  const preview=document.getElementById("admin-app-about-preview");
+  const introPreview=document.getElementById("admin-app-about-intro-preview");
+  if(preview)preview.textContent=text;
+  if(introPreview)introPreview.textContent=text;
 }
 function continueInitialIntro(){
   closeModal("modal-intro");
@@ -1269,15 +1580,26 @@ function saveNoticeText(){
     .then(()=>{renderNotice();const st=document.getElementById("admin-notice-status");if(st)st.textContent="保存しました。一般公開画面のお知らせにも反映されます。";})
     .catch(err=>{console.error(err);alert("保存に失敗しました。Firebase Rulesを確認してください。");});
 }
-function saveAppAboutText(){
+async function saveAppAboutText(){
   if(!currentUserIsAdmin){alert("管理者権限が必要です。");return;}
   const text=String(document.getElementById("admin-app-about-text")?.value||"").trim();
-  if(!text){alert("説明文を入力してください。");return;}
-  appAboutText=text;
+  if(!text){alert("文章を入力してください。");return;}
   if(!firebaseReady){alert("Firebaseに接続できません。");return;}
-  firebase.database().ref("broadcast/appAbout").set({text,updatedAt:firebase.database.ServerValue.TIMESTAMP,updatedBy:currentUser?.uid||""})
-    .then(()=>{renderAppAbout();const st=document.getElementById("admin-app-about-status");if(st)st.textContent="保存しました。一般公開画面にも反映されます。";})
-    .catch(err=>{console.error(err);alert("保存に失敗しました。Firebase Rulesを確認してください。");});
+  const button=document.querySelector("#admin-page-appinfo button[onclick=\"saveAppAboutText()\"]");
+  const status=document.getElementById("admin-app-about-status");
+  if(button){button.disabled=true;button.textContent="保存中…";}
+  if(status)status.textContent="";
+  try{
+    await firebase.database().ref("broadcast/appAbout").set({text,updatedAt:firebase.database.ServerValue.TIMESTAMP,updatedBy:currentUser?.uid||""});
+    appAboutText=text;
+    renderAppAbout();
+    if(status)status.textContent="保存しました。表示画面に反映されています。";
+  }catch(err){
+    console.error(err);
+    if(status)status.textContent="保存できませんでした。通信状態を確認して、もう一度お試しください。";
+  }finally{
+    if(button){button.disabled=false;button.innerHTML="<i data-lucide=\"save\" aria-hidden=\"true\"></i> この文章を保存";refreshLucideIcons(button);}
+  }
 }
 function saveAnalyticsConsentText(){
   if(!currentUserIsAdmin){alert("管理者権限が必要です。");return;}
@@ -1464,16 +1786,17 @@ function searchMenu(){
   let out="";
   places.slice(0,6).forEach(p=>{
     out+=`<button class="search-result" onclick="closeDrawer();focusPlace('${p.id}')">
-      📍 ${p.name}<small>${p.detail}</small>
+      <i data-lucide="map-pin" aria-hidden="true"></i> ${escapeHtml(p.name)}<small>${escapeHtml(p.detail||"")}</small>
     </button>`;
   });
   events.slice(0,8).forEach(e=>{
     out+=`<button class="search-result" onclick="closeDrawer();switchPage('schedule-page');switchDay(${e.dateKey})">
-      🕒 ${e.name}<small>${e.dateLabel||e.dateKey}・${e.time}${e.venue?`・${e.venue}`:""}</small>
+      <i data-lucide="clock" aria-hidden="true"></i> ${escapeHtml(e.name)}<small>${escapeHtml(e.dateLabel||e.dateKey)}・${escapeHtml(e.time||"")}${e.venue?`・${escapeHtml(e.venue)}`:""}</small>
     </button>`;
   });
 
   el.innerHTML=out || '<div style="font-size:12px;color:#6b7280;padding:9px 3px">該当する会場・イベントがありません</div>';
+  refreshLucideIcons(el);
 }
 
 const STATION_MAP_BOUNDS=[[35.4315,139.3510],[35.4490,139.3770]];
@@ -1560,7 +1883,7 @@ function stopMyLocation(){
   if(myLocationMarker){map.removeLayer(myLocationMarker);myLocationMarker=null;}
   if(myAccuracyCircle){map.removeLayer(myAccuracyCircle);myAccuracyCircle=null;}
   const btn=document.getElementById("location-btn");
-  if(btn){btn.classList.remove("active");btn.textContent="📍 現在地";}
+  if(btn){btn.classList.remove("active");btn.innerHTML="<i data-lucide=\"locate-fixed\" aria-hidden=\"true\"></i> 現在地";refreshLucideIcons(btn);}
 }
 function toggleMyLocation(){
   if(currentMap!=="station")return;
@@ -1571,7 +1894,7 @@ function toggleMyLocation(){
   }
   const btn=document.getElementById("location-btn");
   btn.classList.add("active");
-  btn.textContent="📍 現在地を取得中…";
+  btn.innerHTML="<i data-lucide=\"loader-circle\" aria-hidden=\"true\"></i> 現在地を取得中…";refreshLucideIcons(btn);
   locationWatchId=navigator.geolocation.watchPosition(position=>{
     const lat=position.coords.latitude;
     const lng=position.coords.longitude;
@@ -1583,7 +1906,7 @@ function toggleMyLocation(){
     if(!myAccuracyCircle){
       myAccuracyCircle=L.circle(ll,{radius:accuracy,color:"#2563eb",weight:1,fillColor:"#2563eb",fillOpacity:.12,interactive:false}).addTo(map);
     }else myAccuracyCircle.setLatLng(ll).setRadius(accuracy);
-    btn.textContent="📍 現在地を表示中";
+    btn.innerHTML="<i data-lucide=\"locate-fixed\" aria-hidden=\"true\"></i> 現在地を表示中";refreshLucideIcons(btn);
   },error=>{
     stopMyLocation();
     if(error.code===1) alert("現在地の利用が許可されていません。ブラウザのサイト設定から許可できます。");
@@ -1686,7 +2009,7 @@ function renderMapMarkers(){
         className:"",
         html:`<div class="ayu-marker-wrap" style="position:relative;width:${width}px;height:${height}px;display:grid;place-items:center;">
           <div class="ayu-pin" style="width:${width}px;height:${height}px;border-radius:${radius};background:${style.bg};color:white;border:${PIN_STYLE.borderWidth}px solid white;box-shadow:0 2px 7px #0005;display:grid;place-items:center;transform:scale(${getPinScale()});transition:transform .15s ease;transform-origin:center center;${getPlaceLabelMode(p)==="name"&&showName?"display:none;":""}">
-            <i class="fa-solid ${p.icon}" style="font-size:13px"></i>
+            <i data-lucide="${toLucideName(p.icon)}" style="width:14px;height:14px"></i>
           </div>
           <div class="ayu-place-name-label" data-place-id="${escapeHtml(p.id)}" style="display:${showName?"block":"none"};position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);">${formatPlaceMapLabel(p)}</div>
         </div>`,
@@ -1714,6 +2037,7 @@ function renderMapMarkers(){
       showPlaceDetail(p.id,true);
     });
   });
+  const mapContainer=map?.getContainer?.();if(mapContainer)refreshLucideIcons(mapContainer);
 }
 
 
@@ -1799,10 +2123,11 @@ function renderPlaceList(){
       </div>
     </div>` : "";
     return `<div class="place-card ${expanded?"expanded":""}" onclick="focusPlace('${p.id}',true)">
-      <div class="place-card-row"><div class="place-icon"><i class="fa-solid ${p.icon}"></i></div><div class="place-card-content"><b>${p.name}</b><small>${p.detail||""}</small></div></div>
+      <div class="place-card-row"><div class="place-icon"><i data-lucide="${toLucideName(p.icon)}"></i></div><div class="place-card-content"><b>${p.name}</b><small>${p.detail||""}</small></div></div>
       ${detailHtml}
     </div>`;
   }).join("");
+  refreshLucideIcons(el);
 }
 function showPlaceDetail(id,scrollToDetail=false){
   const p=placeData.find(x=>x.id===id);if(!p)return;
@@ -1904,6 +2229,7 @@ function switchPage(id){
 
   // スケジュールを開いた瞬間に「!」を確実に未表示へ戻す。
   // 遅延データの再受信が直後に起きても、表示中はバッジを出さない。
+  refreshLucideIcons(document.getElementById(id)||document);
   if(id==="schedule-page"){
     clearScheduleUnread();
     showScheduleHint();
@@ -1972,9 +2298,10 @@ function renderSchedule(){
         <div class="event-name">${escapeHtml(x.name)}</div>
         ${delayed?`<div class="delay">⚠️ ${d}分遅れ → ${shiftRange(x.time,d)}</div>`:""}
       </div>
-      <button class="fav ${fav?"active":""}" onclick='toggleFavorite(${JSON.stringify(String(x.id))})'><i class="fa-${fav?"solid":"regular"} fa-star"></i></button>
+      <button class="fav ${fav?"active":""}" onclick='toggleFavorite(${JSON.stringify(String(x.id))})'><i data-lucide="star" aria-hidden="true"></i></button>
     </article>`
   }).join("") || '<div style="font-size:12px;color:#6b7280;padding:12px">この日の予定はありません。</div>';
+  refreshLucideIcons(el);
 }
 function isFavorite(id){
   return favorites.some(favId=>String(favId)===String(id));
@@ -2015,67 +2342,32 @@ function showScheduleHint(){
   }
 }
 function updateNotifyUI(){
-  const t=document.getElementById("notify-status"),b=document.getElementById("notify-btn"),ws=document.getElementById("webpush-status"),wb=document.getElementById("webpush-btn");
+  const t=document.getElementById("notify-status"),b=document.getElementById("notify-btn");
   if(!t||!b)return;
+  if(!window.isSecureContext){
+    t.textContent="HTTPSで開くと通知を設定できます。";
+    b.textContent="通知を設定できません";b.disabled=true;return;
+  }
   if(!("Notification" in window)){
     t.textContent="このブラウザは通知に対応していません。";
-    b.disabled=true;
-    if(ws)ws.textContent="Web Push：このブラウザでは利用できません。";
-    if(wb)wb.style.display="none";
-    return;
+    b.textContent="通知を利用できません";b.disabled=true;return;
+  }
+  if(Notification.permission==="denied"){
+    t.textContent="通知がブロックされています。ブラウザのサイト設定で通知を許可してください。";
+    b.textContent="ブラウザの通知設定を確認";b.disabled=true;return;
+  }
+  if(Notification.permission==="granted" && fcmInitialized && fcmToken){
+    t.textContent="通知設定済みです。この端末でお気に入りイベントの通知を受け取れます。";
+    b.textContent="通知設定済み";b.disabled=true;return;
   }
   if(Notification.permission==="granted"){
-    t.textContent="現在：通知は許可されています。";
-    b.textContent="✅ 通知は許可されています";
-    b.disabled=false;
-    if(ws){
-      if(fcmInitialized && fcmToken){
-        ws.textContent="Web Push：有効（FCMへの登録が完了しています）";
-        if(wb)wb.style.display="none";
-      }else{
-        ws.textContent="通知は許可されています。Web Pushを登録できます。";
-        if(wb)wb.style.display="block";
-      }
-    }
-  }else if(Notification.permission==="denied"){
-    t.textContent="現在：通知はブロックされています。ブラウザのサイト設定から変更できます。";
-    b.textContent="⚠️ ブラウザのサイト設定を確認";
-    b.disabled=false;
-    if(ws)ws.textContent="Web Push：未登録（先にブラウザ側の通知を「許可」にしてください）";
-    if(wb)wb.style.display="none";
-  }else{
-    t.textContent="現在：通知は未設定です。";
-    b.textContent="① 通知を許可する";
-    b.disabled=false;
-    if(ws)ws.textContent="まず本物の通知許可ダイアログを表示し、許可後にWeb Push（FCM）を登録します。";
-    if(wb)wb.style.display="none";
+    t.textContent="ブラウザの通知は許可されています。ボタンを押すと、この端末を通知先に登録します。";
+    b.textContent="通知を登録する";b.disabled=false;return;
   }
+  t.textContent="通知を許可すると、この端末を通知先に登録します。";
+  b.textContent="通知を許可する";b.disabled=false;
 }
 
-async function enableWebPush(){
-  const ws=document.getElementById("webpush-status"),wb=document.getElementById("webpush-btn");
-  if(Notification.permission!=="granted"){
-    updateNotifyUI();
-    return;
-  }
-  if(ws)ws.textContent="Web Pushを登録しています…";
-  if(wb)wb.disabled=true;
-  try{
-    const token=await initFCM();
-    if(token){
-      if(ws)ws.textContent="Web Push：有効（FCMへの登録が完了しています）";
-      if(wb){wb.style.display="none";wb.disabled=false;}
-      showInAppToast("Web Push登録完了","この端末をプッシュ通知の送信先として登録しました。");
-    }else{
-      if(ws)ws.textContent="Web Push：登録できませんでした。FirebaseのVAPID設定・Service Worker・ブラウザの対応状況を確認してください。";
-      if(wb)wb.disabled=false;
-    }
-  }catch(err){
-    console.error("Web Push registration error:",err);
-    if(ws)ws.textContent="Web Push：登録に失敗しました。";
-    if(wb)wb.disabled=false;
-  }
-}
 function saveNotifyPrefs(){
   notificationPrefs={
     tenMin:document.getElementById("notify-10min")?.checked!==false,
@@ -2154,8 +2446,6 @@ async function initFCM(){
       return "";
     }
 
-    fcmInitialized=true;
-
     // 一般ユーザーの通知登録はFirebase Authenticationに依存しません。
     // FCMトークンからSHA-256のtokenHashを作り、notificationTokens/{tokenHash}へ保存します。
     const tokenHash = await makeNotificationTokenKey(fcmToken);
@@ -2169,6 +2459,8 @@ async function initFCM(){
       notificationPrefs:notificationPrefs || {tenMin:true,delay:true}
     });
     window.notificationTokenHash = tokenHash;
+    fcmInitialized=true;
+    fcmLastError=null;
 
     fcmMessaging.onMessage(payload=>{
       console.log("FCM foreground message:",payload);
@@ -2181,6 +2473,7 @@ async function initFCM(){
     updateNotifyUI();
     return fcmToken;
   }catch(err){
+    fcmLastError=err;
     console.error("FCM initialization error:",err);
     return "";
   }
@@ -2194,45 +2487,52 @@ function showInAppToast(title,body){
 }
 
 async function requestNotification(closeWelcome=false){
-  // 通知許可の要求は「ユーザーが押した瞬間」の操作として直接実行する。
-  // モーダルを先に閉じたり、別処理を挟んだりせず、requestPermission()をここで呼ぶ。
+  // 通知許可の要求は、利用者が押した操作の中で直接実行する。
   saveNotifyPrefs();
+  const status=document.getElementById("notify-status");
+  const button=document.getElementById("notify-btn");
   if(!window.isSecureContext){
-    alert("通知を許可するにはHTTPSでこのサイトを開いてください。");
+    if(status)status.textContent="HTTPSで開いてください。";
     return;
   }
   if(!("Notification" in window) || typeof Notification.requestPermission!=="function"){
-    alert("このブラウザはWeb通知に対応していません。");
-    return;
-  }
-  if(Notification.permission==="granted"){
-    updateNotifyUI();
-    await enableWebPush();
-    if(closeWelcome)closeModal("modal-welcome");
+    if(status)status.textContent="このブラウザは通知に対応していません。";
     return;
   }
   if(Notification.permission==="denied"){
     updateNotifyUI();
-    alert("このサイトの通知は現在ブロックされています。ブラウザのサイト設定から「通知」を許可すると、次回から通知を受け取れます。ここからはシステムの許可ダイアログを再表示できません。");
+    alert("通知がブロックされています。ブラウザのサイト設定から、このサイトの通知を許可してください。");
     return;
   }
   try{
-    // ここは必ずクリックイベントの同期処理中に呼び出す。
-    const permission=await Notification.requestPermission();
-    updateNotifyUI();
-    ga("notification_permission",{result:permission});
-    if(permission==="granted"){
-      await enableWebPush();
+    if(Notification.permission!=="granted"){
+      // 必ずユーザー操作の直後に許可ダイアログを要求する。
+      const permission=await Notification.requestPermission();
+      ga("notification_permission",{result:permission});
+      if(permission!=="granted"){
+        updateNotifyUI();
+        if(permission==="denied")alert("通知は許可されませんでした。必要な場合はブラウザのサイト設定から変更できます。");
+        return;
+      }
+    }
+    if(status)status.textContent="この端末を通知先に登録しています…";
+    if(button){button.disabled=true;button.textContent="通知を登録しています…";}
+    const token=await initFCM();
+    if(token){
+      updateNotifyUI();
+      showInAppToast("通知設定完了","お気に入りイベントの開始前・遅延情報を受け取れます。");
       if(closeWelcome)closeModal("modal-welcome");
-      // モバイルブラウザでは Notification() が使えない場合があるため、
-      // 許可直後のテスト通知は無理に生成しない。
-      showInAppToast("通知設定完了","お気に入り・遅延情報の通知を受け取れる状態になりました。");
-    }else if(permission==="denied"){
-      alert("通知は許可されませんでした。必要ならブラウザのサイト設定から変更できます。");
+    }else{
+      const reason=fcmLastError?.message || "FCMトークンの取得またはFirebaseへの保存に失敗しました。";
+      if(status)status.textContent="通知の登録に失敗しました。"+reason;
+      if(button){button.disabled=false;button.textContent="もう一度登録する";}
+      console.error("通知登録失敗の詳細:",fcmLastError || reason);
     }
   }catch(err){
-    console.error("Notification permission error:",err);
-    alert("通知の許可画面を開けませんでした。ブラウザの遅延設定をご確認ください。");
+    fcmLastError=err;
+    console.error("Notification setup error:",err);
+    if(status)status.textContent="通知の設定に失敗しました。"+(err?.message || "ブラウザ設定を確認してください。");
+    if(button){button.disabled=false;button.textContent="もう一度登録する";}
   }
 }
 async function initPlaceDataListener(){
@@ -2257,6 +2557,14 @@ async function initPlaceDataListener(){
       firebase.database().ref("places").update(migrationUpdates).catch(err=>console.error("pin color migration error:",err));
     }
     placeFirebaseLoaded=true;
+    if(currentUserIsAdmin && adminPlaceFoldersLoaded){
+      const validFolderIds=new Set(adminPlaceFolders.map(f=>String(f.id)));
+      placeData.forEach(p=>{
+        const folderId=String(p.adminFolderId||"");
+        adminPlaceFolderAssignments[String(p.id)]=(folderId&&validFolderIds.has(folderId))?folderId:ADMIN_UNCLASSIFIED_FOLDER_ID;
+      });
+      saveAdminPlaceFoldersLocal();
+    }
     renderMapMarkers();
     renderPlaceList();
     if(document.getElementById("admin-controls")?.style.display!="none"){renderAdminPlaceFolderTree();renderAdminPlaceFolderSelect();renderAdminPlaceMoveFolderSelect();renderAdminPlaceList();}
@@ -2270,7 +2578,7 @@ const PLACE_ICON_OPTIONS=[
 ];
 function renderPlaceIconPalette(selected="fa-store"){
   const el=document.getElementById("place-icon-palette");if(!el)return;
-  el.innerHTML=PLACE_ICON_OPTIONS.map(([icon,label])=>`<button type="button" class="admin-icon-option ${icon===selected?"selected":""}" onclick="selectPlaceIcon('${icon}')"><i class="fa-solid ${icon}"></i><span>${label}</span></button>`).join("");
+  el.innerHTML=PLACE_ICON_OPTIONS.map(([icon,label])=>`<button type="button" class="admin-icon-option ${icon===selected?"selected":""}" onclick="selectPlaceIcon('${icon}')"><i data-lucide="${toLucideName(icon)}"></i><span>${label}</span></button>`).join("");refreshLucideIcons(el);
 }
 function selectPlaceIcon(icon){
   const input=document.getElementById("place-icon");if(input)input.value=icon;
@@ -2284,6 +2592,37 @@ function setPlacePinChoices(p){
     const savedColor=p?.pinColor||style.bg;
     color.value=(savedColor===LEGACY_PLACE_BLUE)?MILD_LIGHT_BLUE:savedColor;
   }
+}
+
+function updatePlaceEditorPreview(){
+  const get=id=>document.getElementById(id);
+  const name=get("place-name")?.value.trim()||"店舗・施設名";
+  const detail=get("place-detail")?.value.trim()||"短い説明がここに表示されます";
+  const description=get("place-description")?.value.trim()||"詳細説明がここに表示されます";
+  const type=get("place-type")?.value||"shop";
+  const typeNames={shop:"店舗",food:"飲食",stage:"ステージ・会場",info:"案内・施設",toilet:"トイレ"};
+  const icon=toLucideName(get("place-icon")?.value||"fa-store");
+  const color=get("place-pin-color")?.value||"#0f766e";
+  const shape=get("place-pin-shape")?.value||"rect";
+  const map=get("place-map")?.value||"park";
+  const imageName=normalizePlaceImageName(get("place-image-name")?.value||"");
+  const labelMode=document.querySelector('input[name="place-label-mode"]:checked')?.value||"icon";
+  const mapLabel=get("place-map-label")?.value.trim()||"";
+  const put=(id,value)=>{const el=get(id);if(el)el.textContent=value;};
+  put("place-preview-name",name);put("place-preview-detail",detail);put("place-preview-description",description);put("place-preview-kind",typeNames[type]||"店舗・施設");
+  put("place-preview-map-label",labelMode==="name"?(mapLabel||name):"アイコン表示");
+  const pin=get("place-preview-pin");if(pin){pin.style.background=color;pin.style.borderRadius=shape==="circle"?"50%":"9px";}
+  const iconEl=get("place-preview-icon");if(iconEl){iconEl.setAttribute("data-lucide",icon);}
+  const tags=get("place-preview-tags");if(tags)tags.innerHTML=`<span>${map==="station"?"本厚木駅周辺":"中央公園"}</span><span>${imageName?"画像あり":"画像なし"}</span><span>設置名：${escapeHtml(get("place-placement-name")?.value.trim()||"0")}</span>`;
+  const img=get("place-preview-image");
+  if(img){if(imageName){img.hidden=false;img.onerror=()=>{img.hidden=true;};img.onload=()=>{img.hidden=false;};img.src=`images/stores/${encodeURIComponent(imageName)}`;}else{img.hidden=true;img.removeAttribute("src");}}
+  refreshLucideIcons(get("admin-place-form")||document);
+}
+function bindPlaceEditorPreview(){
+  const form=document.getElementById("admin-place-form");if(!form||form.dataset.previewBound==="1")return;
+  form.dataset.previewBound="1";
+  form.addEventListener("input",e=>{if(e.target.matches("input,textarea,select"))updatePlaceEditorPreview();});
+  form.addEventListener("change",e=>{if(e.target.matches("input,textarea,select"))updatePlaceEditorPreview();});
 }
 
 function openPlaceEditor(id=null){
@@ -2323,6 +2662,9 @@ function openPlaceEditor(id=null){
   placePickerPosition=p ? (p.map==="station" ? {lat:p.lat,lng:p.lng} : {x:p.x,y:p.y}) : null;
   resetPlacePicker();
   togglePlaceMapLabelInput();
+  bindPlaceEditorPreview();
+  updatePlaceEditorPreview();
+  refreshLucideIcons(form);
   setTimeout(()=>placePickerMap?.invalidateSize(),80);
 }
 function closePlaceEditor(){
@@ -2357,7 +2699,7 @@ function renderPlacePickerExistingPins(){
       className:"",
       html:`<div class="ayu-picker-existing-wrap" style="position:relative;width:120px;height:40px;display:grid;place-items:center;opacity:.72;">\
         <div style="width:${width}px;height:${height}px;border-radius:${radius};background:${style.bg};color:white;border:2px solid white;box-shadow:0 1px 5px #0005;display:${showName?"none":"grid"};place-items:center;">\
-          <i class="fa-solid ${escapeHtml(p.icon||"fa-store")}" style="font-size:11px"></i>\
+          <i data-lucide="${toLucideName(p.icon||"fa-store")}" style="width:12px;height:12px"></i>\
         </div>\
         <div class="ayu-place-name-label" data-place-id="${escapeHtml(p.id)}" style="display:${showName?"block":"none"};position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:10px;">${formatPlaceMapLabel(p)}</div>\
       </div>`,
@@ -2488,20 +2830,27 @@ function renderAdminPlaceList(){
   const el=document.getElementById("admin-place-list");if(!el)return;
   loadAdminPlaceFolders();
   const sortEl=document.getElementById("admin-place-sort");if(sortEl)sortEl.value=adminPlaceSortMode;
+  const kindEl=document.getElementById("admin-place-kind-filter");if(kindEl)kindEl.value=adminPlaceKindFilter;
   const searchEl=document.getElementById("admin-place-search");if(searchEl && searchEl.value!==adminPlaceSearchQuery)searchEl.value=adminPlaceSearchQuery;
   renderAdminPlaceMoveFolderSelect();
   const list=sortAdminPlaceList(getFilteredAdminPlaceList());
   const title=document.getElementById("admin-place-list-title");
-  if(title)title.textContent=currentAdminPlaceFolderId?`📁 ${getAdminPlaceFolderLabel(currentAdminPlaceFolderId)}`:"すべての店舗・施設";
+  if(title)title.textContent=currentAdminPlaceFolderId?getAdminPlaceFolderLabel(currentAdminPlaceFolderId):"すべての店舗・施設";
+  const visibleCount=document.getElementById("admin-place-visible-count");
+  if(visibleCount)visibleCount.textContent=`${list.length}件表示`;
   el.innerHTML=list.map(p=>{
-    const folderId=adminPlaceFolderAssignments[p.id]||"";
-    const folderText=folderId?`📁 ${escapeHtml(getAdminPlaceFolderLabel(folderId))}`:"📦 未分類";
+    const folderId=adminPlaceFolderAssignments[p.id]||ADMIN_UNCLASSIFIED_FOLDER_ID;
+    const folderText=escapeHtml(getAdminPlaceFolderLabel(folderId));
     const checked=selectedAdminPlaceIds.has(String(p.id))?"checked":"";
     const placement=String(p.placementName||"").trim();
+    const isFacility=["info","toilet","stage"].includes(String(p.type||"")) || String(p.pinShape||"")==="circle";
+    const kindLabel=isFacility?"施設":"店舗";
     const imageName=normalizePlaceImageName(p.image);
-    const imageBadge=imageName?`<span class="admin-place-image-badge" title="画像ファイル名：${escapeHtml(imageName)}">🖼️ 画像あり</span>`:"";
-    return `<div class="admin-place-row"><input class="admin-place-row-check" type="checkbox" ${checked} onchange="toggleAdminPlaceSelection('${escapeHtml(p.id)}',this.checked)" aria-label="${escapeHtml(p.name)}を選択"><div class="name">${escapeHtml(p.name)}<small>${p.map==="station"?"🚉 本厚木駅周辺":"🌳 中央公園"} ・ ${folderText}</small><span class="placement">設置名：${placement?escapeHtml(placement):"未設定"}</span>${imageBadge}</div><button class="admin-place-edit" onclick="openPlaceEditor('${escapeHtml(p.id)}')">編集</button><button class="admin-place-delete" onclick="deletePlaceFromAdmin('${escapeHtml(p.id)}')">削除</button></div>`;
-  }).join("") || '<div style="font-size:11px;color:#6b7280;padding:8px">このフォルダには店舗情報がありません。</div>';
+    const imageBadge=imageName?`<span class="admin-place-image-badge" title="画像ファイル名：${escapeHtml(imageName)}">画像あり</span>`:"";
+    return `<div class="admin-place-row"><input class="admin-place-row-check" type="checkbox" ${checked} onchange="toggleAdminPlaceSelection('${escapeHtml(p.id)}',this.checked)" aria-label="${escapeHtml(p.name)}を選択"><div class="name">${escapeHtml(p.name)}<small>${kindLabel} ・ ${p.map==="station"?"本厚木駅周辺":"中央公園"} ・ ${folderText}</small><span class="placement">設置名：${placement?escapeHtml(placement):"未設定"}</span>${imageBadge}</div><button class="admin-place-edit" onclick="openPlaceEditor('${escapeHtml(p.id)}')">編集</button><button class="admin-place-delete" onclick="deletePlaceFromAdmin('${escapeHtml(p.id)}')">削除</button></div>`;
+  }).join("") || '<div style="font-size:12px;color:#64748b;padding:16px;text-align:center;border:1px dashed #cbd5e1;border-radius:10px;background:#f8fafc">該当する店舗・施設がありません。<br>フォルダや表示条件を変更してみてください。</div>';
+  refreshLucideIcons(el);
+  refreshLucideIcons(document.getElementById("admin-page-places"));
   updateAdminPlaceSelectionCount();
 }
 function escapeHtml(v){return String(v??"").replace(/[&<>'"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]));}
@@ -2518,9 +2867,10 @@ function openAdminPage(section){
   const page=document.getElementById(`admin-page-${section}`);
   if(!page)return;
   page.classList.add("show");
+  refreshLucideIcons(page);
   if(section==="notification")loadAdminDays();
-  if(section==="appinfo"){renderAppAbout();}
-  if(section==="schedule"){renderAdminScheduleDates();renderAdminScheduleList();}
+  if(section==="appinfo"){renderAppAbout();renderAppAboutEditorPreview();}
+  if(section==="schedule"){renderAdminScheduleDates();renderAdminScheduleList();refreshLucideIcons(page);}
   if(section==="places"){loadAdminPlaceFolders(true).finally(()=>{renderAdminPlaceFolderTree();renderAdminPlaceFolderSelect();renderAdminPlaceMoveFolderSelect();const sortEl=document.getElementById("admin-place-sort");if(sortEl)sortEl.value=adminPlaceSortMode;renderAdminPlaceList();});}
 }
 function loadAdminDays(){
@@ -2581,10 +2931,20 @@ function openScheduleEditor(id=""){
   document.getElementById("schedule-start").value=e?.start||(e?.time?.split("-")[0]||"").trim();
   document.getElementById("schedule-end").value=e?.end||(e?.time?.split("-")[1]||"").trim();
   document.getElementById("schedule-name").value=e?.name||"";
+  document.getElementById("schedule-venue").value=e?.venue||"";
+  const title=document.getElementById("admin-schedule-modal-title");
+  if(title)title.textContent=e?"予定を編集":"新しい予定を追加";
   form.classList.add("show");
-  form.scrollIntoView({behavior:"smooth",block:"nearest"});
+  document.getElementById("admin-schedule-modal-backdrop")?.classList.add("show");
+  document.body.style.overflow="hidden";
+  refreshLucideIcons(form);
+  setTimeout(()=>document.getElementById("schedule-date")?.focus({preventScroll:true}),80);
 }
-function closeScheduleEditor(){document.getElementById("admin-schedule-form")?.classList.remove("show");}
+function closeScheduleEditor(){
+  document.getElementById("admin-schedule-form")?.classList.remove("show");
+  document.getElementById("admin-schedule-modal-backdrop")?.classList.remove("show");
+  document.body.style.overflow="";
+}
 function dateLabelFromKey(key){
   const d=new Date(`${key}T00:00:00`);if(Number.isNaN(d.getTime()))return key;
   return `${d.getMonth()+1}月${d.getDate()}日（${"日月火水木金土"[d.getDay()]}）`;
@@ -2596,6 +2956,7 @@ async function saveScheduleFromAdmin(){
   const start=document.getElementById("schedule-start").value;
   const end=document.getElementById("schedule-end").value;
   const name=document.getElementById("schedule-name").value.trim();
+  const venue=document.getElementById("schedule-venue").value.trim();
   if(!dateKey||!start||!end||!name){alert("開催日・開始時刻・終了時刻・イベント名を入力してください。");return;}
   if(timeToMinutes(start)>=timeToMinutes(end)){alert("終了時刻は開始時刻より後にしてください。");return;}
   const id=editId||`event-${Date.now()}`;
@@ -2603,7 +2964,7 @@ async function saveScheduleFromAdmin(){
   const existing=editId ? timeScheduleData.find(x=>String(x.id)===String(editId)) : null;
   const data={
     id,dateKey,dateLabel:dateLabelFromKey(dateKey),day:d.getDate(),start,end,
-    time:`${start} - ${end}`,name,venue:existing?.venue||""
+    time:`${start} - ${end}`,name,venue
   };
   try{
     await firebase.database().ref(`schedule/${id}`).set(data);
@@ -2733,7 +3094,7 @@ async function loginWithGoogle(){
     };
     if(error)error.textContent=messages[e.code]||`Googleログインに失敗しました（${e.code||"unknown"}）。`;
   }finally{
-    if(button){button.disabled=false;button.innerHTML='<i class="fa-brands fa-google" aria-hidden="true"></i> Googleアカウントでログイン';}
+    if(button){button.disabled=false;button.innerHTML='<i data-lucide="user-round" aria-hidden="true"></i> Googleアカウントでログイン';}
   }
 }
 async function logout(){
@@ -2809,7 +3170,7 @@ function initAuth(){
     if(loggedBox)loggedBox.style.display="block";
     const name=document.getElementById("user-name"),status=document.getElementById("admin-status");
     if(name)name.textContent=user.displayName||user.email||"管理者アカウント";
-    if(status){status.textContent="🛡️ 管理者権限あり";status.style.color="#166534";}
+    if(status){status.textContent="管理者権限あり";status.style.color="#166534";}
     if(controls)controls.style.display="block";
     loadAdminDays();renderAdminScheduleDates();renderAdminScheduleList();loadAdminPlaceFolders(true).finally(()=>renderAdminPlaceList());
   });
@@ -2823,6 +3184,7 @@ function initAuth(){
   });
 }
 window.addEventListener("load",()=>{
+  refreshLucideIcons(document);
   initMap();initPlaceListResizer();renderDayTabs();renderSchedule();renderNotice();renderSurveyLink();loadNotifyPrefs();updateNotifyUI();updateFavoriteDelayAlert();updateScheduleBadge();initFirebaseListeners();initAppAboutListener();initAuth();initFCM();
   const analyticsConsent=localStorage.getItem(GA_CONSENT_KEY);
   if(analyticsConsent==="granted")initGoogleAnalytics();
